@@ -50,8 +50,8 @@ Validation copies are never scored: every score uses originals only.
 
 All networks start from ImageNet weights (timm), take 224 x 224 inputs (resized from 227) and train on the originals only, with
 the dataset's own augmentations drawn at random (the eight rotations and flips of the square, and a brightness change). They use AdamW,
-a cosine schedule and mixed precision, for a fixed number of epochs set on the first fold of the training data before the test
-set is scored. No early stopping on the test set.
+a cosine schedule and mixed precision, for a fixed number of epochs chosen on the official validation originals before anything
+is scored. No early stopping on the test set.
 
 1. **Majority**: always "other".
 2. **Linear probe**: frozen ConvNeXt-Tiny features, class-weighted logistic regression.
@@ -79,10 +79,17 @@ expected calibration error, and accuracy on the most confident 80% of images.
 | H5 | Revisited sites flatter the official test | Mean recall of bright dune and swiss cheese, official test minus leave-site-out, >= 0.10 |
 | H6 | Calibrated abstention matches the deployed system | Official-test accuracy on the 80% most confident images >= 96.7% (HiRISENet, deployed) |
 
-H5 compares models trained on different amounts of data (6,997 originals against about 8,650 per fold), which works against it. It
+H5 compares models trained on different amounts of data (6,997 originals against about 7,800 per fold, after the tenth held back for the temperature), which works against it. It
 has no interval, because each of the two classes has one test source image. It is reported as a measurement, not a test.
 
 A failed hypothesis is reported as failed.
+
+## Details fixed before training, on 2026-12-21
+
+- Hypotheses about the main model on the official split use seed 0. Seeds 1 and 2 are reported to show the spread.
+- Macro-F1 averages over the classes present in the scored set, so a bootstrap sample that misses a class is not scored as zero on it.
+- The epoch count is chosen on the official validation originals with the main model, before any test or leave-site-out scoring.
+  Result: validation macro-F1 levelled off from epoch 10 (0.83 to 0.84 at epochs 10 to 15), so every network trains for 15 epochs.
 
 ## Changes after 2026-12-21
 
