@@ -58,6 +58,20 @@ classes rest on one source image each and read \res{RecOffBrightDune}, \res{RecO
   \label{fig:recall}
 \end{figure*}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.74\textwidth]{figures/fig_confusion.pdf}
+  \caption{Confusion matrices of the main model, counts in the cells, colour by row share. Left: official test. Right: pooled out-of-fold predictions with whole sites held out.}
+  \label{fig:confusion}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_errors.pdf}
+  \caption{The eight official test errors with the highest confidence: three fresh craters with rays called impact ejecta, and five ``other'' crops called crater.}
+  \label{fig:errors}
+\end{figure*}
+
 \Cref{tab:results} lists every model on both evaluations, and \cref{tab:verdicts} the six hypotheses, of which \nPassed{} passed.
 
 \paragraph{H1: better than HiRISENet, but not provably on this test set.}
