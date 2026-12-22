@@ -76,7 +76,7 @@ statistics, figures, the app's model and tiles, and every number in the paper. O
    my [trained runs](https://www.kaggle.com/datasets/azizulabedinazmi/mars-terrain-classifier-runs) are already attached.
 2. Choose **GPU T4 x2** and turn the internet on.
 3. Run all cells. With the trained runs attached it skips training, finishes in minutes and gives exactly the numbers here. Remove them to
-   train all 20 networks from scratch: about 2.5 hours on two T4 GPUs.
+   train all 20 networks from scratch: about 75 minutes on two T4 GPUs.
 
 The notebook checks the label files against the official v3.2 checksums and downloads from Zenodo if the attached copy differs.
 

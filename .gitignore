@@ -16,3 +16,6 @@ paper/*.synctex.gz
 paper/main.pdf
 *.npy
 *.zip
+
+# The app model (33 MB) is written by the notebook and lives on the Hugging Face Space
+huggingface/space/model.onnx

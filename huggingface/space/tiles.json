@@ -1,0 +1,1215 @@
+{
+"classes": [
+"other",
+"crater",
+"dark dune",
+"slope streak",
+"bright dune",
+"impact ejecta",
+"swiss cheese",
+"spider"
+],
+"tiles": [
+{
+"id": "ESP_017001_1805_RED-0356",
+"truth": 0,
+"probs": [
+0.9657,
+0.0011,
+0.0031,
+0.0112,
+0.0032,
+0.008,
+0.0031,
+0.0047
+],
+"src": "ESP_017001_1805",
+"lat": 0.64,
+"lon": 327.62,
+"note": "Mesas and buttes of Hydraotes Chaos",
+"revisit": false
+},
+{
+"id": "PSP_008027_2070_RED-0426",
+"truth": 0,
+"probs": [
+0.9685,
+0.0006,
+0.004,
+0.0033,
+0.0026,
+0.0124,
+0.0027,
+0.0058
+],
+"src": "PSP_008027_2070",
+"lat": 26.5,
+"lon": 171.17,
+"note": "Distributary channel system in the Phlegra Dorsa",
+"revisit": false
+},
+{
+"id": "PSP_008965_1510_RED-0531",
+"truth": 0,
+"probs": [
+0.9709,
+0.0012,
+0.0054,
+0.0039,
+0.0024,
+0.0089,
+0.0026,
+0.0047
+],
+"src": "PSP_008965_1510",
+"lat": -28.93,
+"lon": 123.45,
+"note": "Hesperia Planum upland boundary area",
+"revisit": false
+},
+{
+"id": "PSP_008027_2070_RED-0310",
+"truth": 0,
+"probs": [
+0.9709,
+0.001,
+0.0047,
+0.0034,
+0.0027,
+0.0094,
+0.003,
+0.0051
+],
+"src": "PSP_008027_2070",
+"lat": 26.5,
+"lon": 171.17,
+"note": "Distributary channel system in the Phlegra Dorsa",
+"revisit": false
+},
+{
+"id": "ESP_018192_1985_RED-0168",
+"truth": 0,
+"probs": [
+0.9683,
+0.0022,
+0.0057,
+0.0042,
+0.0026,
+0.0091,
+0.003,
+0.0049
+],
+"src": "ESP_018192_1985",
+"lat": 18.46,
+"lon": 209.21,
+"note": "Candidate new impact site formed between May 2006 and March 2010",
+"revisit": false
+},
+{
+"id": "ESP_018192_1985_RED-0202",
+"truth": 0,
+"probs": [
+0.9717,
+0.0029,
+0.004,
+0.0039,
+0.0025,
+0.0074,
+0.0027,
+0.0049
+],
+"src": "ESP_018192_1985",
+"lat": 18.46,
+"lon": 209.21,
+"note": "Candidate new impact site formed between May 2006 and March 2010",
+"revisit": false
+},
+{
+"id": "ESP_017001_1805_RED-0137",
+"truth": 0,
+"probs": [
+0.9654,
+0.0011,
+0.006,
+0.0051,
+0.0022,
+0.0115,
+0.0031,
+0.0055
+],
+"src": "ESP_017001_1805",
+"lat": 0.64,
+"lon": 327.62,
+"note": "Mesas and buttes of Hydraotes Chaos",
+"revisit": false
+},
+{
+"id": "ESP_018929_1830_RED-0101",
+"truth": 0,
+"probs": [
+0.9718,
+0.0016,
+0.0037,
+0.0048,
+0.0023,
+0.0078,
+0.0024,
+0.0057
+],
+"src": "ESP_018929_1830",
+"lat": 3.13,
+"lon": 249.19,
+"note": "Fresh impact crater",
+"revisit": false
+},
+{
+"id": "PSP_007489_1965_RED-0013",
+"truth": 1,
+"probs": [
+0.0,
+0.9946,
+0.0011,
+0.0009,
+0.0005,
+0.0015,
+0.0007,
+0.0007
+],
+"src": "PSP_007489_1965",
+"lat": 16.12,
+"lon": 102.49,
+"note": "Fresh Onon Crater",
+"revisit": false
+},
+{
+"id": "PSP_008965_1510_RED-0279",
+"truth": 1,
+"probs": [
+0.9566,
+0.0172,
+0.0047,
+0.0038,
+0.0024,
+0.0085,
+0.0023,
+0.0044
+],
+"src": "PSP_008965_1510",
+"lat": -28.93,
+"lon": 123.45,
+"note": "Hesperia Planum upland boundary area",
+"revisit": false
+},
+{
+"id": "ESP_013161_1715_RED-0057",
+"truth": 1,
+"probs": [
+0.0001,
+0.9973,
+0.0005,
+0.0004,
+0.0005,
+0.0006,
+0.0003,
+0.0003
+],
+"src": "ESP_013161_1715",
+"lat": -8.61,
+"lon": 43.48,
+"note": "Candidate new impact site formed between December 2008 and April 2009",
+"revisit": false
+},
+{
+"id": "PSP_007489_1965_RED-0072",
+"truth": 1,
+"probs": [
+0.7171,
+0.228,
+0.0047,
+0.0194,
+0.0012,
+0.0189,
+0.0023,
+0.0083
+],
+"src": "PSP_007489_1965",
+"lat": 16.12,
+"lon": 102.49,
+"note": "Fresh Onon Crater",
+"revisit": false
+},
+{
+"id": "ESP_011289_1950_RED-0201",
+"truth": 1,
+"probs": [
+0.0,
+0.9966,
+0.0006,
+0.0005,
+0.0003,
+0.0011,
+0.0004,
+0.0006
+],
+"src": "ESP_011289_1950",
+"lat": 14.63,
+"lon": 29.05,
+"note": "Meander and tributary of Scamander Vallis",
+"revisit": false
+},
+{
+"id": "PSP_008965_1510_RED-0727",
+"truth": 1,
+"probs": [
+0.0001,
+0.9964,
+0.0007,
+0.0005,
+0.0003,
+0.001,
+0.0004,
+0.0007
+],
+"src": "PSP_008965_1510",
+"lat": -28.93,
+"lon": 123.45,
+"note": "Hesperia Planum upland boundary area",
+"revisit": false
+},
+{
+"id": "ESP_013161_1715_RED-0048",
+"truth": 1,
+"probs": [
+0.0,
+0.9956,
+0.0008,
+0.0007,
+0.0004,
+0.0012,
+0.0004,
+0.0009
+],
+"src": "ESP_013161_1715",
+"lat": -8.61,
+"lon": 43.48,
+"note": "Candidate new impact site formed between December 2008 and April 2009",
+"revisit": false
+},
+{
+"id": "ESP_013799_1755_RED-0051",
+"truth": 1,
+"probs": [
+0.0355,
+0.9305,
+0.0216,
+0.0011,
+0.0026,
+0.0071,
+0.0007,
+0.0009
+],
+"src": "ESP_013799_1755",
+"lat": -4.38,
+"lon": 264.61,
+"note": "Candidate fresh impact formed between November 2005 and November 2007",
+"revisit": false
+},
+{
+"id": "ESP_018815_2570_RED-0004",
+"truth": 2,
+"probs": [
+0.0,
+0.0001,
+0.0251,
+0.0002,
+0.9716,
+0.0021,
+0.0004,
+0.0005
+],
+"src": "ESP_018815_2570",
+"lat": 76.59,
+"lon": 104.11,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_018720_2655_RED-0145",
+"truth": 2,
+"probs": [
+0.0,
+0.0,
+0.9997,
+0.0,
+0.0,
+0.0001,
+0.0001,
+0.0001
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0140",
+"truth": 2,
+"probs": [
+0.9631,
+0.0007,
+0.0073,
+0.0058,
+0.0021,
+0.0073,
+0.0031,
+0.0105
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0052",
+"truth": 2,
+"probs": [
+0.0,
+0.0,
+0.9995,
+0.0001,
+0.0,
+0.0002,
+0.0001,
+0.0001
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0068",
+"truth": 2,
+"probs": [
+0.0,
+0.0,
+0.9987,
+0.0,
+0.0,
+0.0003,
+0.0007,
+0.0002
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0041",
+"truth": 2,
+"probs": [
+0.0,
+0.0,
+0.9992,
+0.0001,
+0.0001,
+0.0002,
+0.0003,
+0.0001
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0101",
+"truth": 2,
+"probs": [
+0.0044,
+0.0013,
+0.9642,
+0.0001,
+0.0007,
+0.0007,
+0.027,
+0.0016
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_018720_2655_RED-0119",
+"truth": 2,
+"probs": [
+0.0,
+0.0,
+0.9994,
+0.0,
+0.0,
+0.0002,
+0.0003,
+0.0001
+],
+"src": "ESP_018720_2655",
+"lat": 85.26,
+"lon": 158.93,
+"note": "Steep north-polar boundary scarp mass wasting",
+"revisit": false
+},
+{
+"id": "ESP_011289_1950_RED-0237",
+"truth": 3,
+"probs": [
+0.0357,
+0.0058,
+0.0006,
+0.9548,
+0.0002,
+0.0013,
+0.0003,
+0.0014
+],
+"src": "ESP_011289_1950",
+"lat": 14.63,
+"lon": 29.05,
+"note": "Meander and tributary of Scamander Vallis",
+"revisit": false
+},
+{
+"id": "ESP_020421_1810_RED-0130",
+"truth": 3,
+"probs": [
+0.0,
+0.0001,
+0.0004,
+0.9988,
+0.0001,
+0.0003,
+0.0001,
+0.0002
+],
+"src": "ESP_020421_1810",
+"lat": 1.04,
+"lon": 195.58,
+"note": "Slope streaks on wall of Nicholson Crater",
+"revisit": false
+},
+{
+"id": "ESP_012687_1930_RED-0056",
+"truth": 3,
+"probs": [
+0.0,
+0.0,
+0.0001,
+0.9993,
+0.0,
+0.0002,
+0.0001,
+0.0002
+],
+"src": "ESP_012687_1930",
+"lat": 12.82,
+"lon": 21.76,
+"note": "Landforms northwest of Henry Crater",
+"revisit": false
+},
+{
+"id": "ESP_019340_1875_RED-0049",
+"truth": 3,
+"probs": [
+0.9666,
+0.0005,
+0.0037,
+0.0088,
+0.002,
+0.0114,
+0.0025,
+0.0044
+],
+"src": "ESP_019340_1875",
+"lat": 7.43,
+"lon": 188.26,
+"note": "Slope streaks",
+"revisit": false
+},
+{
+"id": "ESP_012687_1930_RED-0138",
+"truth": 3,
+"probs": [
+0.6847,
+0.0004,
+0.0042,
+0.2914,
+0.0028,
+0.0076,
+0.0024,
+0.0066
+],
+"src": "ESP_012687_1930",
+"lat": 12.82,
+"lon": 21.76,
+"note": "Landforms northwest of Henry Crater",
+"revisit": false
+},
+{
+"id": "ESP_012687_1930_RED-0074",
+"truth": 3,
+"probs": [
+0.0,
+0.0001,
+0.0003,
+0.9989,
+0.0001,
+0.0003,
+0.0001,
+0.0002
+],
+"src": "ESP_012687_1930",
+"lat": 12.82,
+"lon": 21.76,
+"note": "Landforms northwest of Henry Crater",
+"revisit": false
+},
+{
+"id": "ESP_020421_1810_RED-0055",
+"truth": 3,
+"probs": [
+0.0361,
+0.0001,
+0.0019,
+0.9549,
+0.001,
+0.003,
+0.001,
+0.002
+],
+"src": "ESP_020421_1810",
+"lat": 1.04,
+"lon": 195.58,
+"note": "Slope streaks on wall of Nicholson Crater",
+"revisit": false
+},
+{
+"id": "ESP_012687_1930_RED-0049",
+"truth": 3,
+"probs": [
+0.0,
+0.0,
+0.0001,
+0.9992,
+0.0001,
+0.0003,
+0.0001,
+0.0002
+],
+"src": "ESP_012687_1930",
+"lat": 12.82,
+"lon": 21.76,
+"note": "Landforms northwest of Henry Crater",
+"revisit": false
+},
+{
+"id": "ESP_016613_2570_RED-0034",
+"truth": 4,
+"probs": [
+0.0,
+0.0,
+0.0003,
+0.0001,
+0.9986,
+0.0003,
+0.0002,
+0.0005
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0044",
+"truth": 4,
+"probs": [
+0.0002,
+0.0,
+0.0002,
+0.0002,
+0.9981,
+0.0004,
+0.0001,
+0.0007
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0043",
+"truth": 4,
+"probs": [
+0.0,
+0.0001,
+0.0003,
+0.0001,
+0.9987,
+0.0003,
+0.0002,
+0.0003
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0026",
+"truth": 4,
+"probs": [
+0.0,
+0.0,
+0.0002,
+0.0002,
+0.9987,
+0.0004,
+0.0002,
+0.0003
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0001",
+"truth": 4,
+"probs": [
+0.0001,
+0.0,
+0.015,
+0.0,
+0.9682,
+0.0008,
+0.0099,
+0.006
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0039",
+"truth": 4,
+"probs": [
+0.0,
+0.0,
+0.0002,
+0.0002,
+0.9987,
+0.0004,
+0.0002,
+0.0003
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0038",
+"truth": 4,
+"probs": [
+0.0,
+0.0,
+0.0002,
+0.0002,
+0.9988,
+0.0003,
+0.0001,
+0.0003
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_016613_2570_RED-0008",
+"truth": 4,
+"probs": [
+0.0,
+0.0,
+0.0003,
+0.0002,
+0.9984,
+0.0004,
+0.0002,
+0.0005
+],
+"src": "ESP_016613_2570",
+"lat": 76.59,
+"lon": 104.12,
+"note": "Defrosting north polar dunes seasonal changes",
+"revisit": true
+},
+{
+"id": "ESP_013799_1755_RED-0028",
+"truth": 5,
+"probs": [
+0.0,
+0.0,
+0.0001,
+0.0001,
+0.0001,
+0.9996,
+0.0001,
+0.0001
+],
+"src": "ESP_013799_1755",
+"lat": -4.38,
+"lon": 264.61,
+"note": "Candidate fresh impact formed between November 2005 and November 2007",
+"revisit": false
+},
+{
+"id": "ESP_018192_1985_RED-0385",
+"truth": 5,
+"probs": [
+0.0,
+0.0001,
+0.0,
+0.0,
+0.0,
+0.9997,
+0.0,
+0.0001
+],
+"src": "ESP_018192_1985",
+"lat": 18.46,
+"lon": 209.21,
+"note": "Candidate new impact site formed between May 2006 and March 2010",
+"revisit": false
+},
+{
+"id": "ESP_018929_1830_RED-0166",
+"truth": 5,
+"probs": [
+0.0006,
+0.0008,
+0.0002,
+0.0004,
+0.0001,
+0.9977,
+0.0001,
+0.0
+],
+"src": "ESP_018929_1830",
+"lat": 3.13,
+"lon": 249.19,
+"note": "Fresh impact crater",
+"revisit": false
+},
+{
+"id": "ESP_013161_1715_RED-0065",
+"truth": 5,
+"probs": [
+0.0,
+0.0,
+0.0001,
+0.0001,
+0.0001,
+0.9997,
+0.0,
+0.0001
+],
+"src": "ESP_013161_1715",
+"lat": -8.61,
+"lon": 43.48,
+"note": "Candidate new impact site formed between December 2008 and April 2009",
+"revisit": false
+},
+{
+"id": "ESP_013161_1715_RED-0081",
+"truth": 5,
+"probs": [
+0.6042,
+0.0091,
+0.0047,
+0.0053,
+0.2386,
+0.0393,
+0.005,
+0.0938
+],
+"src": "ESP_013161_1715",
+"lat": -8.61,
+"lon": 43.48,
+"note": "Candidate new impact site formed between December 2008 and April 2009",
+"revisit": false
+},
+{
+"id": "ESP_013788_1910_RED-0281",
+"truth": 5,
+"probs": [
+0.8507,
+0.0006,
+0.0049,
+0.0036,
+0.0025,
+0.0486,
+0.0038,
+0.0853
+],
+"src": "ESP_013788_1910",
+"lat": 10.67,
+"lon": 203.03,
+"note": "Candidate fresh impact site formed between May 2004 and March 2008",
+"revisit": false
+},
+{
+"id": "ESP_013161_1715_RED-0058",
+"truth": 5,
+"probs": [
+0.0027,
+0.0,
+0.0003,
+0.0002,
+0.0005,
+0.0146,
+0.0005,
+0.9812
+],
+"src": "ESP_013161_1715",
+"lat": -8.61,
+"lon": 43.48,
+"note": "Candidate new impact site formed between December 2008 and April 2009",
+"revisit": false
+},
+{
+"id": "PSP_004673_0935_RED-0053",
+"truth": 6,
+"probs": [
+0.0,
+0.0001,
+0.0004,
+0.0003,
+0.0002,
+0.0004,
+0.9984,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0144",
+"truth": 6,
+"probs": [
+0.0,
+0.0001,
+0.0003,
+0.0001,
+0.0002,
+0.0007,
+0.9984,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0091",
+"truth": 6,
+"probs": [
+0.0,
+0.0,
+0.0003,
+0.0001,
+0.0001,
+0.0004,
+0.9988,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0066",
+"truth": 6,
+"probs": [
+0.0,
+0.0,
+0.0002,
+0.0002,
+0.0002,
+0.0003,
+0.9989,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0014",
+"truth": 6,
+"probs": [
+0.0,
+0.0,
+0.0003,
+0.0002,
+0.0001,
+0.0004,
+0.9987,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0071",
+"truth": 6,
+"probs": [
+0.0837,
+0.0002,
+0.0028,
+0.0007,
+0.0023,
+0.0112,
+0.897,
+0.002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0087",
+"truth": 6,
+"probs": [
+0.0,
+0.0001,
+0.0003,
+0.0002,
+0.0001,
+0.0004,
+0.9987,
+0.0002
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_004673_0935_RED-0143",
+"truth": 6,
+"probs": [
+0.0,
+0.0001,
+0.0003,
+0.0002,
+0.0002,
+0.0007,
+0.9983,
+0.0003
+],
+"src": "PSP_004673_0935",
+"lat": -86.37,
+"lon": 2.79,
+"note": "Swiss cheese terrain monitoring",
+"revisit": true
+},
+{
+"id": "PSP_003470_0930_RED-0072",
+"truth": 7,
+"probs": [
+0.936,
+0.0007,
+0.0098,
+0.0038,
+0.0011,
+0.0085,
+0.0033,
+0.0367
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0143",
+"truth": 7,
+"probs": [
+0.9473,
+0.0003,
+0.0061,
+0.0021,
+0.0006,
+0.0078,
+0.002,
+0.0338
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0094",
+"truth": 7,
+"probs": [
+0.199,
+0.0007,
+0.0062,
+0.0035,
+0.0009,
+0.7835,
+0.0048,
+0.0015
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0146",
+"truth": 7,
+"probs": [
+0.5726,
+0.0006,
+0.0112,
+0.0012,
+0.0008,
+0.005,
+0.0059,
+0.4027
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0113",
+"truth": 7,
+"probs": [
+0.0378,
+0.0001,
+0.0029,
+0.0005,
+0.0001,
+0.0008,
+0.0004,
+0.9575
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0059",
+"truth": 7,
+"probs": [
+0.9587,
+0.001,
+0.0069,
+0.0067,
+0.0025,
+0.01,
+0.0032,
+0.0111
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0127",
+"truth": 7,
+"probs": [
+0.0041,
+0.0,
+0.0008,
+0.0004,
+0.0,
+0.0009,
+0.0002,
+0.9936
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+},
+{
+"id": "PSP_003470_0930_RED-0144",
+"truth": 7,
+"probs": [
+0.9295,
+0.0007,
+0.0072,
+0.0034,
+0.0012,
+0.0114,
+0.0031,
+0.0435
+],
+"src": "PSP_003470_0930",
+"lat": -87.1,
+"lon": 126.09,
+"note": "South polar landforms - spider cracks",
+"revisit": false
+}
+],
+"temperature": 0.567,
+"officialAcc": 0.9437,
+"officialMacroF1": 0.7648,
+"siteMacroF1": 0.8488
+}
