@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier"><img src="assets/badges/kaggle.svg" alt="Kaggle notebook"/></a>
-  <a href="paper/mars_terrain_classifier.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
+  <a href="Mars-Terrain-Classifier-Paper.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
   <a href="https://www.python.org/"><img src="assets/badges/python.svg" alt="Python"/></a>
   <a href="https://pytorch.org/"><img src="assets/badges/pytorch.svg" alt="PyTorch"/></a>
   <a href="LICENSE"><img src="assets/badges/license.svg" alt="MIT licence"/></a>
@@ -18,7 +18,7 @@ that 94.4% beats 92.8%, and three of its eight classes are each tested on a sing
 <p align="center">
   <a href="https://huggingface.co/spaces/azizulabedinazmi/mars-terrain-classifier"><b>Try the app</b></a> ·
   <a href="https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier"><b>Run the notebook</b></a> ·
-  <a href="paper/mars_terrain_classifier.pdf"><b>Read the paper</b></a>
+  <a href="Mars-Terrain-Classifier-Paper.pdf"><b>Read the paper</b></a>
 </p>
 
 <p align="center">
@@ -85,7 +85,7 @@ The notebook checks the label files against the official v3.2 checksums and down
 
 | Folder | What is in it |
 |---|---|
-| [`paper/`](paper) | LaTeX source, PDF and the [reference check](paper/references_check.md) |
+| [`paper/`](paper) | LaTeX source of the paper and the [reference check](paper/references_check.md) |
 | [`figures/`](figures), [`results/`](results) | figures and all scores, written by the notebook |
 | [`data/`](data) | footprints of the 232 HiRISE source images and their overlaps |
 | [`huggingface/`](huggingface) | the app |
