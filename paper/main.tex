@@ -59,7 +59,7 @@ JPL's HiRISE landmark dataset asks which of eight terrain classes a crop of a Ma
 We ask how much a modern pretrained network improves on it, and what the official test set can measure. Using NASA footprints of all \nSources{} source images, we find that
 the split is clean by image but that \nCrossPairs{} pairs of images in different subsets cover the same ground, and that three classes rest on one test source image each.
 With six hypotheses fixed before training, we score a linear probe, ResNet-18 and ConvNeXt-Tiny on the official test and with whole sites held out, with intervals that resample
-source images or sites. ConvNeXt-Tiny reaches \OffAccMain{} official accuracy, but the interval (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's score. With sites
+source images or sites. ConvNeXt-Tiny reaches \OffAccMain{} official accuracy, but the interval (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's score, so we cannot show a difference. With sites
 held out its macro-F1 is \SiteFoneMain, \DProbe{} above the linear probe, and it is right on \SelEighty{} of the 80\% of images it is surest of. Rotation averaging and class
 weights gave small gains that did not clear their bars. The single-image classes read \RecOffBrightDune, \RecOffSwissCheese{} and \RecOffSpider{} on the official test, and \RecSiteBrightDune,
 \RecSiteSwissCheese{} and \RecSiteSpider{} with sites held out: one image can make a class look perfect or hopeless. Of six hypotheses, \nPassed{} passed. We

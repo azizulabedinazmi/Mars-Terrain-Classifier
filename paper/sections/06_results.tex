@@ -2,7 +2,7 @@
 
 \begin{ppkeybox}[Key result]
 \small A fine-tuned ConvNeXt-Tiny reaches \res{OffAccMain} accuracy on the official test against 92.8\% for HiRISENet, but resampling the
-\nTestSources{} test source images gives an interval of \res{OffAccMainLo} to \res{OffAccMainHi}: the official test cannot separate them. Three of its eight
+\nTestSources{} test source images gives an interval of \res{OffAccMainLo} to \res{OffAccMainHi}, which includes 92.8\%; without HiRISENet's predictions per image we cannot show a difference. Three of its eight
 classes rest on one source image each and read \res{RecOffBrightDune}, \res{RecOffSwissCheese} and \res{RecOffSpider}; with whole sites held out, the same recipe gives \res{RecSiteBrightDune},
 \res{RecSiteSwissCheese} and \res{RecSiteSpider}.
 \end{ppkeybox}
@@ -60,24 +60,24 @@ classes rest on one source image each and read \res{RecOffBrightDune}, \res{RecO
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.74\textwidth]{figures/fig_confusion.pdf}
+  \includegraphics[width=0.66\textwidth]{figures/fig_confusion.pdf}
   \caption{Confusion matrices of the main model, counts in the cells, colour by row share. Left: official test. Right: pooled out-of-fold predictions with whole sites held out.}
   \label{fig:confusion}
 \end{figure*}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.86\textwidth]{figures/fig_errors.pdf}
+  \includegraphics[width=0.74\textwidth]{figures/fig_errors.pdf}
   \caption{The eight official test errors with the highest confidence: three fresh craters with rays called impact ejecta, and five ``other'' crops called crater.}
   \label{fig:errors}
 \end{figure*}
 
 \Cref{tab:results} lists every model on both evaluations, and \cref{tab:verdicts} the six hypotheses, of which \nPassed{} passed.
 
-\paragraph{H1: better than HiRISENet, but not provably on this test set.}
+\paragraph{H1: above HiRISENet, but not shown to be better.}
 The main model is right on \OffAccMain{} of the official test images, and its two other seeds on \OffAccMainSeedOne{} and \OffAccMainSeedTwo. All three are above
 HiRISENet's 92.8\%. The test set holds \nTestSources{} source images, though, and when we resample them the interval runs from \OffAccMainLo{} to \OffAccMainHi.
-H1 \VerdictHOne. Most of the width comes from a few images: a source image contributes dozens of landmarks of one or two classes, so the score moves in steps.
+That interval includes 92.8\%, so H1 \VerdictHOne. A paired comparison on the same images would be tighter, but it needs HiRISENet's predictions per image, which are not published. Our majority baseline on this test set is \majorityTestAcc{} where \citet{wagstaff2021} report 81.1\%, so the two test sets may not be exactly the same. Most of the width comes from a few images: a source image contributes dozens of landmarks of one or two classes, so the score moves in steps.
 
 \paragraph{H2: fine-tuning pays.}
 Frozen ImageNet features already go a long way: the linear probe reaches leave-site-out macro-F1 \SiteFoneProbe. Fine-tuning ConvNeXt-Tiny adds \DProbe{}
@@ -89,7 +89,7 @@ the interval touches zero, so H3 \VerdictHThree. Class weights changed macro-F1 
 image in eight orientations, which may leave little for TTA to add, and the class weights mainly trade ``other'' precision against recall of the rare classes.
 
 \paragraph{H5: one test image per class decides the class.}
-On the official test, bright dune and swiss cheese have recall \RecOffBrightDune{} and \RecOffSwissCheese: every landmark of both comes from a place the training images also cover. With whole sites held out,
+On the official test, bright dune and swiss cheese have recall \RecOffBrightDune{} and \RecOffSwissCheese. Every landmark of both also comes from a place that the training images cover. With whole sites held out,
 their mean recall is \HFiveSite. The difference, \HFiveDiff, is short of the 0.10 we required, so H5 \VerdictHFive. The third single-image class shows the other side of the
 problem. The test spiders come from one south polar image, and the model calls most of them ``other'': recall \RecOffSpider. Held-out sites give spider a recall of
 \RecSiteSpider{} (\RecSiteSpiderLo{} to \RecSiteSpiderHi). One image can flatter a class or bury it, and the official test cannot tell which happened (\cref{fig:recall}).

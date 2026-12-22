@@ -17,7 +17,7 @@ scored every model twice, on the official test and with whole sites of Mars held
   source images, we find \nCrossPairs{} pairs of images in different subsets that cover the same ground, and show that three of the eight classes rest on one test source
   image each, two of them on revisited sites (\cref{sec:data}).
   \item \textbf{A fair comparison.} A fine-tuned ConvNeXt-Tiny reaches \OffAccMain{} official accuracy, but with \nTestSources{} test source images the interval
-  (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's 92.8\%. With sites held out its macro-F1 is \SiteFoneMain, \DProbe{} above a linear probe on frozen features
+  (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's 92.8\%, so we cannot show a difference. With sites held out its macro-F1 is \SiteFoneMain, \DProbe{} above a linear probe on frozen features
   (\cref{sec:results}).
   \item \textbf{One image per class decides the class.} On the official test, bright dune and swiss cheese read \RecOffBrightDune{} and \RecOffSwissCheese{} and spider \RecOffSpider; held-out sites give
   \RecSiteBrightDune, \RecSiteSwissCheese{} and \RecSiteSpider. Of six hypotheses, \nPassed{} passed; the failures are reported as they came out.

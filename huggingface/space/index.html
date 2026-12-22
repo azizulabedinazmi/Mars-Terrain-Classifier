@@ -214,7 +214,7 @@ function answer(k) {
     (m === t.truth ? (k === t.truth ? ', and so did the model.' : '; the model got it right.')
                    : (m === k ? '; so did the model.' : `; the model said ${D.classes[m]}.`));
   let note = t.note ? `HiRISE target: "${t.note}". ` : '';
-  if (t.revisit) note += 'This place was photographed again for the training images, in another season: the model has seen it before. ';
+  if (t.revisit) note += 'This place was photographed again, on another orbit, for the training images: the model has seen it before. ';
   $('vNote').innerHTML = note + (t.revisit ? '<br><span class="tag">revisited site</span>' : '');
   bars($('bars'), t.probs, t.truth);
   $('gazeBtn').hidden = false; dots();

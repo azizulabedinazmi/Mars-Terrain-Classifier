@@ -2,7 +2,7 @@
 
 \paragraph{Two evaluations.}
 \emph{Official test}: train on the \nTrain{} training originals, fit the temperature on the \nVal{} validation originals, score the \nTest{} test originals once.
-This makes our numbers comparable with HiRISENet.
+The dataset describes this split as the one used for its trained model, so our numbers are measured on the same split as HiRISENet's, as far as we can check.
 \emph{Leave-site-out}: five folds over all \nOriginals{} originals, stratified by class and grouped by site with \texttt{StratifiedGroupKFold}, so no site is in training
 and scoring at once. Inside each fold a tenth of the training sites, again grouped and stratified, is held back for the temperature. The out-of-fold predictions of the
 five folds are pooled and scored once. Every class then has many scored sites: bright dune, the rarest in sites, has \SitesBrightDune.

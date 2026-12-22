@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier"><img src="assets/badges/kaggle.svg" alt="Kaggle notebook, T4 x2"/></a>
+  <a href="https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier"><img src="assets/badges/kaggle.svg" alt="Kaggle notebook"/></a>
   <a href="paper/mars_terrain_classifier.pdf"><img src="assets/badges/paper_pdf.svg" alt="Paper PDF (two-column)"/></a>
   <a href="https://www.python.org/"><img src="assets/badges/python.svg" alt="Python"/></a>
   <a href="https://pytorch.org/"><img src="assets/badges/pytorch.svg" alt="PyTorch"/></a>
@@ -12,8 +12,8 @@
 </p>
 
 **NASA's HiRISE camera photographs Mars at 30 cm per pixel, and JPL's classifier for it scores 92.8%. I trained a modern network and
-it scored 94.4%. Then I looked at where on Mars the test images were taken, and found that the test set cannot tell those two
-numbers apart, and that one photograph decides three of its eight classes.**
+it scored 94.4%. Then I looked at where on Mars the test images were taken. The test set comes from only 30 photographs, too few to show
+that 94.4% beats 92.8%, and three of its eight classes are each tested on a single photograph.**
 
 <p align="center">
   <a href="https://huggingface.co/spaces/azizulabedinazmi/mars-terrain-classifier"><b>Try the app</b></a> ·
@@ -36,10 +36,13 @@ numbers apart, and that one photograph decides three of its eight classes.**
 | HiRISENet, JPL (published) | 0.928 | |
 
 - **The test set is too small to rank the models.** It holds 1,793 images, but they come from only 30 HiRISE photographs. Resampling those
-  photographs puts my model anywhere from 89.0% to 97.4%, a range that includes JPL's 92.8%.
-- **One photograph decides three classes.** The test set has one source image each of bright dune, swiss cheese and spider. The first two
-  read 100%, because they show places the training images also cover, photographed in another season. The spider image reads **12%**.
-  With whole sites held out, the same recipe gets 90%, 97% and 59%.
+  photographs puts my model anywhere from 89.0% to 97.4%, a range that includes JPL's 92.8%. A paired test would need JPL's predictions per
+  image, which are not published. (Always answering "other" scores 82.7% on this test set, where the JPL paper reports 81.1%, so the two test
+  sets may not be exactly the same.)
+- **Three classes are each tested on a single photograph.** The test set has one source image each of bright dune, swiss cheese and spider.
+  The first two read 100%, and both show places that the training images also cover. The spider image reads **12%**. With whole sites held
+  out, the same recipe gets 90%, 97% and 59%. My pre-set test for whether revisited places inflate the score did not pass (a gap of 0.07
+  against a bar of 0.10).
 - **HiRISE comes back to the same places.** I pulled the footprint of all 232 source images from NASA's Planetary Data System: 12 pairs of
   images in different subsets cover the same ground, all of them near the poles.
 - **Fine-tuning pays; tricks barely do.** Fine-tuning beats a frozen-feature probe by 0.118 macro-F1. Averaging over the eight rotations
@@ -74,9 +77,9 @@ statistics, figures, the app's model and tiles, and every number in the paper. O
 
 1. Open it [on Kaggle](https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier) and press **Copy & Edit**. The HiRISE dataset and
    my [trained runs](https://www.kaggle.com/datasets/azizulabedinazmi/mars-terrain-classifier-runs) are already attached.
-2. Choose **GPU T4 x2** and turn the internet on.
-3. Run all cells. With the trained runs attached it skips training, finishes in minutes and gives exactly the numbers here. Remove them to
-   train all 20 networks from scratch: about 75 minutes on two T4 GPUs.
+2. Turn the internet on. Any accelerator works, a CPU included.
+3. Run all cells. With the trained runs attached it skips training and gives exactly the numbers here. Remove them to train all 20
+   networks from scratch: choose **GPU T4 x2**, about 75 minutes.
 
 The notebook checks the label files against the official v3.2 checksums and downloads from Zenodo if the attached copy differs.
 

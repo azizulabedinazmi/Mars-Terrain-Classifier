@@ -1,7 +1,7 @@
 \section{Conclusion}\label{sec:conclusion}
 
 A modern pretrained network classifies HiRISE landmarks well: leave-site-out macro-F1 \SiteFoneMain, and \SelEighty{} accuracy on the 80\% of images it is surest of.
-It probably improves on the 2018 AlexNet, but the official test set, with \nTestSources{} source images, is too small to show it. The larger problem is per class: three
+It scores above HiRISENet on the official test, but with \nTestSources{} source images and no per-image predictions of HiRISENet to pair with, we cannot show that it is better. The larger problem is per class: three
 classes are measured on one image each, and that single image decided whether a class looked perfect or nearly hopeless.
 
 For anyone using this dataset we suggest three habits. Report macro-F1 and per-class recall, not accuracy alone. Put intervals on them that resample source images. And hold
