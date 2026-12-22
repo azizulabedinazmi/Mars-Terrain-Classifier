@@ -1,0 +1,27 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Classifying HiRISE landmarks.}
+HiRISE on the Mars Reconnaissance Orbiter images the surface at about 30\,cm per pixel in strips up to 6\,km wide~\citep{mcewen2007}.
+\citet{wagstaff2018} cut salient landmarks out of HiRISE browse images, labelled five classes, and fine-tuned AlexNet~\citep{krizhevsky2017}
+to search the Planetary Data System Imaging Atlas by content. Version~3 of the dataset~\citep{doran2020} has eight classes and 10,815 landmarks.
+\citet{wagstaff2021} trained HiRISENet on it, reported 92.8\% test accuracy against 81.1\% for the majority class, and
+calibrated the network with matrix scaling so that the deployed system leaves unlabelled the images it is least sure of. Their split keeps
+each source image in one subset. \citet{palafox2017} detected volcanic rootless cones and transverse aeolian ridges in HiRISE images
+with convolutional networks, an earlier example of the same task on a different label set.
+
+\paragraph{The terrain classes.}
+Spiders are radial trough networks carved where seasonal CO$_2$ ice sublimates near the south pole~\citep{hansen2010}. Swiss cheese
+terrain is a field of flat-floored pits in the south polar residual CO$_2$ cap~\citep{thomas2000}. Both are monitored, so HiRISE has photographed
+the same patches many times. That is the root of the evaluation problem in this paper.
+
+\paragraph{Leakage and spatial validation.}
+Leakage, where information about the test data reaches training, inflates scores in many applied machine learning results~\citep{kaufman2012,kapoor2023}.
+For data with spatial structure, random or near-random splits overstate performance, and blocks of space should be held out together~\citep{roberts2017}. \citet{ploton2020}
+showed how strong the effect can be: maps of forest biomass that looked accurate under random cross-validation had little skill under spatial cross-validation.
+We apply the same idea at the scale of single HiRISE footprints.
+
+\paragraph{Methods used here.}
+We fine-tune ResNet-18~\citep{he2016} with the training recipe of \citet{wightman2021} and ConvNeXt-Tiny~\citep{liu2022}, both pretrained on ImageNet~\citep{deng2009},
+with AdamW~\citep{loshchilov2017adamw} in PyTorch~\citep{paszke2019pytorch}. Class weights follow the effective-number idea of \citet{cui2019} in a simple
+inverse square root form. We calibrate with temperature scaling~\citep{guo2017}, study abstention as selective classification~\citep{geifman2017}, and
+show where the network looks with Grad-CAM~\citep{selvaraju2017}.

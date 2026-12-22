@@ -1,0 +1,87 @@
+\section{Results}\label{sec:results}
+
+\begin{ppkeybox}[Key result]
+\small A fine-tuned ConvNeXt-Tiny reaches \res{OffAccMain} accuracy on the official test against 92.8\% for HiRISENet, but resampling the
+\nTestSources{} test source images gives an interval of \res{OffAccMainLo} to \res{OffAccMainHi}: the official test cannot separate them. Three of its eight
+classes rest on one source image each and read \res{RecOffBrightDune}, \res{RecOffSwissCheese} and \res{RecOffSpider}; with whole sites held out, the same recipe gives \res{RecSiteBrightDune},
+\res{RecSiteSwissCheese} and \res{RecSiteSpider}.
+\end{ppkeybox}
+
+\begin{table*}[t]
+  \centering
+  \caption{Macro-F1 and accuracy with 95\% bootstrap intervals, resampling source images (official test) or sites (leave-site-out). All networks use TTA and one
+  temperature unless stated. Seeds 1 and 2 of the main model reach official macro-F1 \res{OffFoneMainSeedOne} and \res{OffFoneMainSeedTwo}.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{Official test (\nTest{} images, \nTestSources{} sources)} & \multicolumn{2}{c}{Leave-site-out (\nOriginals{} images, \nSites{} sites)} \\
+    Model & macro-F1 & accuracy & macro-F1 & accuracy \\
+    \midrule
+    Always ``other'' & \OffFoneMajority{} [\OffFoneMajorityLo, \OffFoneMajorityHi] & \OffAccMajority{} [\OffAccMajorityLo, \OffAccMajorityHi] & \SiteFoneMajority{} [\SiteFoneMajorityLo, \SiteFoneMajorityHi] & \SiteAccMajority{} [\SiteAccMajorityLo, \SiteAccMajorityHi] \\
+    \pprowtint Linear probe, frozen ConvNeXt-T & \OffFoneProbe{} [\OffFoneProbeLo, \OffFoneProbeHi] & \OffAccProbe{} [\OffAccProbeLo, \OffAccProbeHi] & \SiteFoneProbe{} [\SiteFoneProbeLo, \SiteFoneProbeHi] & \SiteAccProbe{} [\SiteAccProbeLo, \SiteAccProbeHi] \\
+    ResNet-18, class weights & \OffFoneResEighteen{} [\OffFoneResEighteenLo, \OffFoneResEighteenHi] & \OffAccResEighteen{} [\OffAccResEighteenLo, \OffAccResEighteenHi] & \SiteFoneResEighteen{} [\SiteFoneResEighteenLo, \SiteFoneResEighteenHi] & \SiteAccResEighteen{} [\SiteAccResEighteenLo, \SiteAccResEighteenHi] \\
+    \pprowtint ConvNeXt-T, plain loss & \OffFoneCnxCE{} [\OffFoneCnxCELo, \OffFoneCnxCEHi] & \OffAccCnxCE{} [\OffAccCnxCELo, \OffAccCnxCEHi] & \SiteFoneCnxCE{} [\SiteFoneCnxCELo, \SiteFoneCnxCEHi] & \SiteAccCnxCE{} [\SiteAccCnxCELo, \SiteAccCnxCEHi] \\
+    \textbf{ConvNeXt-T, class weights (main)} & \textbf{\OffFoneMain} [\OffFoneMainLo, \OffFoneMainHi] & \textbf{\OffAccMain} [\OffAccMainLo, \OffAccMainHi] & \textbf{\SiteFoneMain} [\SiteFoneMainLo, \SiteFoneMainHi] & \textbf{\SiteAccMain} [\SiteAccMainLo, \SiteAccMainHi] \\
+    \pprowtint Main model without TTA & \OffFoneMainNoTTA{} [\OffFoneMainNoTTALo, \OffFoneMainNoTTAHi] & \OffAccMainNoTTA{} [\OffAccMainNoTTALo, \OffAccMainNoTTAHi] & \SiteFoneMainNoTTA{} [\SiteFoneMainNoTTALo, \SiteFoneMainNoTTAHi] & \SiteAccMainNoTTA{} [\SiteAccMainNoTTALo, \SiteAccMainNoTTAHi] \\
+    \midrule
+    HiRISENet~\citep{wagstaff2021} & -- & 0.928 & -- & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{table}[t]
+  \centering
+  \caption{Hypotheses fixed before training, and outcomes. Differences are leave-site-out macro-F1 with paired 95\% intervals.}
+  \label{tab:verdicts}
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llc@{}}
+    \toprule
+    & Claim and result & Outcome \\
+    \midrule
+    H1 & Beats HiRISENet: accuracy \OffAccMain{} [\OffAccMainLo, \OffAccMainHi] & \VerdictHOne \\
+    \pprowtint H2 & Fine-tuning vs probe: +\DProbe{} [\DProbeLo, \DProbeHi] & \VerdictHTwo \\
+    H3 & TTA: +\DTTA{} [\DTTALo, \DTTAHi] & \VerdictHThree \\
+    \pprowtint H4 & Class weights: +\DWeights{} [\DWeightsLo, \DWeightsHi] & \VerdictHFour \\
+    H5 & Revisited classes flattered: +\HFiveDiff{} (bar 0.10) & \VerdictHFive \\
+    \pprowtint H6 & Top 80\% accuracy \SelEighty{} (bar 96.7\%) & \VerdictHSix \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig_recall.pdf}
+  \caption{Recall per class of the main model with 95\% bootstrap intervals. Classes in orange have one test source image, so the official test gives a single number with no
+  interval. Bright dune and swiss cheese lie on revisited sites and read \RecOffBrightDune{} and \RecOffSwissCheese; spider reads \RecOffSpider.}
+  \label{fig:recall}
+\end{figure*}
+
+\Cref{tab:results} lists every model on both evaluations, and \cref{tab:verdicts} the six hypotheses, of which \nPassed{} passed.
+
+\paragraph{H1: better than HiRISENet, but not provably on this test set.}
+The main model is right on \OffAccMain{} of the official test images, and its two other seeds on \OffAccMainSeedOne{} and \OffAccMainSeedTwo. All three are above
+HiRISENet's 92.8\%. The test set holds \nTestSources{} source images, though, and when we resample them the interval runs from \OffAccMainLo{} to \OffAccMainHi.
+H1 \VerdictHOne. Most of the width comes from a few images: a source image contributes dozens of landmarks of one or two classes, so the score moves in steps.
+
+\paragraph{H2: fine-tuning pays.}
+Frozen ImageNet features already go a long way: the linear probe reaches leave-site-out macro-F1 \SiteFoneProbe. Fine-tuning ConvNeXt-Tiny adds \DProbe{}
+(\DProbeLo{} to \DProbeHi), and H2 \VerdictHTwo. ResNet-18, fine-tuned with the same recipe, sits between the two at \SiteFoneResEighteen.
+
+\paragraph{H3 and H4: small gains, below the bars.}
+Averaging over the eight rotations and flips raised leave-site-out macro-F1 by \DTTA, with an interval from \DTTALo{} to \DTTAHi. That is close to the bar of 0.01, but
+the interval touches zero, so H3 \VerdictHThree. Class weights changed macro-F1 by \DWeights{} (\DWeightsLo{} to \DWeightsHi), and H4 \VerdictHFour. Training already sees every
+image in eight orientations, which may leave little for TTA to add, and the class weights mainly trade ``other'' precision against recall of the rare classes.
+
+\paragraph{H5: one test image per class decides the class.}
+On the official test, bright dune and swiss cheese have recall \RecOffBrightDune{} and \RecOffSwissCheese: every landmark of both comes from a place the training images also cover. With whole sites held out,
+their mean recall is \HFiveSite. The difference, \HFiveDiff, is short of the 0.10 we required, so H5 \VerdictHFive. The third single-image class shows the other side of the
+problem. The test spiders come from one south polar image, and the model calls most of them ``other'': recall \RecOffSpider. Held-out sites give spider a recall of
+\RecSiteSpider{} (\RecSiteSpiderLo{} to \RecSiteSpiderHi). One image can flatter a class or bury it, and the official test cannot tell which happened (\cref{fig:recall}).
+
+\paragraph{H6: abstention.}
+The network trained with label smoothing is underconfident: the fitted temperature is \Temperature, and it lowers the expected calibration error on the official test from
+\EceBefore{} to \EceAfter. Keeping the 80\% of images it is surest of, the main model is right on \SelEighty{} of them (\SelEightyLo{} to \SelEightyHi), above the
+96.7\% that \citet{wagstaff2021} report for the deployed HiRISENet; H6 \VerdictHSix. Their figure comes from a different model, split handling and calibration method,
+so this is a comparison with a published number, not a controlled one.

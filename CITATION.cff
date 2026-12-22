@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below and credit Azizul Abedin Azmi."
+type: software
+title: "Mars Terrain Classifier: what the HiRISE Mars landmark test set can measure"
+authors:
+  - family-names: "Azmi"
+    given-names: "Azizul Abedin"
+    orcid: "https://orcid.org/0009-0003-5269-6900"
+version: 1.0.0
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/azizulabedinazmi/Mars-Terrain-Classifier"
+url: "https://github.com/azizulabedinazmi/Mars-Terrain-Classifier"
+keywords:
+  - Mars
+  - HiRISE
+  - transfer learning
+  - spatial cross-validation
+  - model evaluation
+  - calibration
+references:
+  - type: data
+    title: "Mars orbital image (HiRISE) labeled data set version 3.2"
+    authors:
+      - family-names: "Doran"
+        given-names: "Gary"
+      - family-names: "Dunkel"
+        given-names: "Emily"
+      - family-names: "Lu"
+        given-names: "Steven"
+      - family-names: "Wagstaff"
+        given-names: "Kiri"
+    year: 2020
+    doi: "10.5281/zenodo.4002935"

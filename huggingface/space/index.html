@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mars Terrain Classifier: can you read Mars from orbit?</title>
+<meta name="description" content="Real HiRISE images of Mars. Name the terrain, then compare your call with a neural network and see where it looked.">
+<meta property="og:title" content="Can you read Mars from orbit better than AI?">
+<meta property="og:description" content="Ten real HiRISE images of Mars. Crater, dune, spider or swiss cheese? Make your call, then see what the model saw.">
+<meta property="og:image" content="https://huggingface.co/spaces/azizulabedinazmi/mars-terrain-classifier/resolve/main/social_card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23140c09'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23c9622f'/%3E%3Ccircle cx='13' cy='13' r='2.4' fill='%23e89a5f'/%3E%3Ccircle cx='19' cy='19' r='1.6' fill='%237d3518'/%3E%3C/svg%3E">
+<style>
+:root {
+  --ground:#120b08; --panel:#1d1310; --line:#3b2a22; --text:#f3e9df; --soft:#b5a294;
+  --mars:#e0743a; --dust:#f2b37c; --ok:#8fd6a5; --bad:#ff9883; --mono:ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  color-scheme:dark
+}
+* { box-sizing:border-box }
+body { margin:0; background:radial-gradient(1200px 600px at 85% -10%, #2a1610 0%, transparent 60%), var(--ground); color:var(--text);
+       font:17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; min-height:100vh }
+main { max-width:1120px; margin:0 auto; padding:24px 20px 40px }
+h1 { font-size:clamp(1.6rem, 4vw, 2.4rem); line-height:1.1; margin:0; letter-spacing:-.02em; text-wrap:balance }
+h2 { font-size:1.3rem; line-height:1.25; margin:0; text-wrap:balance }
+p { margin:0 } a { color:var(--dust) } .soft { color:var(--soft) } .small { font-size:.88rem } .mono { font-family:var(--mono) }
+header { display:flex; justify-content:space-between; gap:24px; align-items:end; flex-wrap:wrap }
+header p { max-width:58ch; margin-top:8px }
+.score { display:flex; gap:22px; font-variant-numeric:tabular-nums }
+.score div { text-align:right } .score b { display:block; font-size:1.7rem; line-height:1.1 } .score .you b { color:var(--dust) }
+nav { display:flex; gap:8px; margin-top:22px; border-bottom:1px solid var(--line) }
+nav button { border:0; border-bottom:3px solid transparent; border-radius:0; background:none; padding:10px 4px; margin-right:14px; color:var(--soft) }
+nav button[aria-selected=true] { color:var(--text); border-bottom-color:var(--mars); font-weight:600 }
+button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; padding:10px 10px; min-height:44px }
+button:hover { border-color:var(--soft) } button:focus-visible, a:focus-visible, label:focus-within { outline:3px solid #fff; outline-offset:2px }
+button:disabled { cursor:default; opacity:.55 }
+.board { display:grid; grid-template-columns:minmax(0, 1.05fr) minmax(300px, 1fr); gap:34px; margin-top:24px; align-items:start }
+
+/* the survey frame: crop ticks and a coordinate readout */
+.frame { position:relative; width:min(100%, 70vh); aspect-ratio:1; margin:auto; padding:14px }
+.frame::before, .frame::after { content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    linear-gradient(var(--dust), var(--dust)) top left/22px 2px, linear-gradient(var(--dust), var(--dust)) top left/2px 22px,
+    linear-gradient(var(--dust), var(--dust)) top right/22px 2px, linear-gradient(var(--dust), var(--dust)) top right/2px 22px,
+    linear-gradient(var(--dust), var(--dust)) bottom left/22px 2px, linear-gradient(var(--dust), var(--dust)) bottom left/2px 22px,
+    linear-gradient(var(--dust), var(--dust)) bottom right/22px 2px, linear-gradient(var(--dust), var(--dust)) bottom right/2px 22px;
+  background-repeat:no-repeat }
+.frame::after { background:none; inset:14px; box-shadow:inset 0 0 0 1px #fff2 }
+.frame img, .frame canvas { width:100%; height:100%; display:block; object-fit:cover; image-rendering:auto; background:#000 }
+.frame .cam { position:absolute; inset:14px; width:calc(100% - 28px); height:calc(100% - 28px); opacity:0; transition:opacity .5s }
+.frame.gaze .cam { opacity:1 }
+.readout { display:flex; justify-content:space-between; gap:12px; margin:4px auto 0; width:min(100%, 70vh); padding:0 14px;
+  font:13px/1.4 var(--mono); color:var(--soft); font-variant-numeric:tabular-nums }
+.readout a { color:var(--soft) }
+.tools { display:flex; gap:8px; justify-content:center; margin-top:10px }
+.side { display:grid; gap:18px }
+.hint { padding-left:14px; border-left:3px solid var(--line); color:var(--soft); font-size:.95rem }
+.choices { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.choices button { text-align:left; padding:12px 12px; font-weight:600 }
+.choices button small { display:block; font-weight:400; color:var(--soft); font-size:.8rem; line-height:1.3; margin-top:2px }
+.choices button.picked { border-color:var(--dust); box-shadow:inset 0 0 0 1px var(--dust) }
+.choices button.truth { border-color:var(--ok); box-shadow:inset 0 0 0 1px var(--ok) }
+.go { background:var(--mars); color:#220b02; border-color:var(--mars); font-weight:650; padding:14px 20px }
+.verdict h2 b.right { color:var(--ok) } .verdict h2 b.wrong { color:var(--bad) }
+.bars { display:grid; gap:5px; font-variant-numeric:tabular-nums }
+.bar { display:grid; grid-template-columns:8.2em 1fr 3.4em; gap:10px; align-items:center; font-size:.9rem }
+.bar i { height:10px; border-radius:5px; background:var(--line); overflow:hidden; position:relative }
+.bar i::after { content:""; position:absolute; inset:0; width:var(--w); background:var(--c, var(--soft)); border-radius:5px; transition:width .8s cubic-bezier(.2,.8,.2,1) }
+.bar span:last-child { text-align:right; font-family:var(--mono); font-size:.85rem }
+.bar.top i::after { --c:var(--mars) } .bar.true span:first-child { color:var(--ok); font-weight:650 }
+.tag { display:inline-block; padding:2px 8px; border-radius:99px; font-size:.78rem; border:1px solid var(--dust); color:var(--dust); margin-top:4px }
+.dots { display:flex; gap:6px } .dots i { width:100%; height:5px; border-radius:3px; background:var(--line) }
+.dots i.right { background:var(--ok) } .dots i.wrong { background:var(--bad) } .dots i.now { background:var(--text) }
+.drop { display:grid; place-items:center; text-align:center; gap:10px; border:1.5px dashed var(--line); border-radius:12px; padding:28px 18px; cursor:pointer }
+.drop:hover { border-color:var(--soft) } .drop input { position:absolute; opacity:0; width:1px; height:1px }
+.views { display:grid; grid-template-columns:repeat(8, 1fr); gap:4px; margin-top:8px } .views canvas { width:100%; aspect-ratio:1; border-radius:3px }
+footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line); display:grid; gap:8px; max-width:84ch }
+[hidden] { display:none !important }
+@media (max-width:840px) {
+  .board { grid-template-columns:1fr; gap:18px } .frame { width:min(100%, 46vh) } .readout { width:min(100%, 46vh) }
+  main { padding:16px 14px 32px } .score { width:100% } .score div { display:flex; gap:6px; align-items:baseline } .score b { font-size:1.2rem }
+  .choices button small { display:none } .bar { grid-template-columns:7em 1fr 3.2em }
+}
+@media (prefers-reduced-motion:reduce) { .frame .cam, .bar i::after { transition:none } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><h1>Can you read Mars from orbit?</h1>
+  <p class="soft">Real images from NASA's HiRISE camera, 30 cm per pixel. Name the terrain, then see what a neural network said and where it looked.</p></div>
+  <div class="score" aria-live="polite"><div class="you"><b id="sYou">0</b><span class="small soft">you</span></div><div><b id="sModel">0</b><span class="small soft">model</span></div><div><b id="sRound">1/10</b><span class="small soft">image</span></div></div>
+</header>
+
+<nav role="tablist" aria-label="Mode">
+  <button role="tab" id="tabPlay" aria-selected="true" aria-controls="play">You vs the model</button>
+  <button role="tab" id="tabOwn" aria-selected="false" aria-controls="own">Try your own image</button>
+</nav>
+
+<section id="play" role="tabpanel" aria-labelledby="tabPlay">
+  <div class="board">
+    <div>
+      <div class="frame" id="frame"><img id="tile" alt="A HiRISE image of the surface of Mars"><img class="cam" id="cam" alt="" aria-hidden="true"></div>
+      <div class="readout"><span id="where">&nbsp;</span><span id="srcid"></span></div>
+      <div class="tools"><button id="gazeBtn" aria-pressed="false" hidden>Show where the model looked</button></div>
+    </div>
+    <div class="side">
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <div id="ask">
+        <p class="hint" id="hint">What is this? Look for a round rim (crater), ripples of sand (dunes), dark streaks down a slope, a blast pattern (impact ejecta), branching troughs (spider) or flat pits in ice (swiss cheese). Most of Mars is "other".</p>
+        <div class="choices" id="choices" style="margin-top:14px"></div>
+      </div>
+      <div class="verdict" id="verdict" hidden>
+        <h2 id="vTitle"></h2>
+        <p class="soft small" id="vNote" style="margin-top:6px"></p>
+        <div class="bars" id="bars" style="margin-top:14px"></div>
+        <button class="go" id="next" style="margin-top:16px">Next image</button>
+      </div>
+      <div id="end" hidden>
+        <h2 id="eTitle"></h2>
+        <p class="soft" id="eText" style="margin-top:8px"></p>
+        <button class="go" id="again" style="margin-top:16px">Ten new images</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="own" role="tabpanel" aria-labelledby="tabOwn" hidden>
+  <div class="board">
+    <div>
+      <div class="frame"><canvas id="ownCanvas" width="224" height="224" aria-label="Your image, as the model sees it"></canvas></div>
+      <div class="views" id="views" aria-hidden="true"></div>
+    </div>
+    <div class="side">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*">
+        <b>Drop an orbital image here, or choose a file</b>
+        <span class="soft small">It stays on your device. The model runs in this page. It sees a grey square, cropped from the centre, as HiRISE landmarks were.</span>
+      </label>
+      <p class="hint" id="ownStatus">The model (about 29 MB) loads the first time you use this tab.</p>
+      <div class="bars" id="ownBars"></div>
+      <p class="soft small">Mars images have no "up", so the page asks the model about all eight rotations and flips of your image (above) and averages the answers.
+      Trained on 6,997 HiRISE landmarks only: it will say something about any picture, but only HiRISE-like images mean anything.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="small soft">
+  <p id="facts"></p>
+  <p>Images: NASA/JPL/University of Arizona (HiRISE), from the HiRISE labeled data set v3.2 by G. Doran, E. Dunkel, S. Lu and K. Wagstaff (doi:10.5281/zenodo.4002935, CC BY 4.0). Footprints: NASA PDS Orbital Data Explorer.</p>
+  <p><a href="https://github.com/azizulabedinazmi/Mars-Terrain-Classifier">Code and paper</a> ·
+     <a href="https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier">Kaggle notebook</a> · Azizul Abedin Azmi · A research project, not a NASA product.</p>
+</footer>
+</main>
+
+<script>
+const HINTS = {
+  'other': 'none of the seven, most of Mars',
+  'crater': 'round rim, at least half visible',
+  'dark dune': 'sand ripples, defrosted',
+  'slope streak': 'dark streaks down a slope',
+  'bright dune': 'sand dunes under frost',
+  'impact ejecta': 'blast rays or dark splash',
+  'swiss cheese': 'flat pits in polar ice',
+  'spider': 'branching troughs from a pit',
+};
+const $ = id => document.getElementById(id);
+let D, round = 0, deck = [], you = 0, model = 0, picked = null, marks = [];
+const pct = p => (p * 100).toFixed(p >= 0.995 || p < 0.005 ? 0 : 1) + '%';
+const argmax = a => a.indexOf(Math.max(...a));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+
+function bars(el, probs, truth) {
+  const top = argmax(probs);
+  const order = probs.map((p, i) => [p, i]).sort((a, b) => b[0] - a[0]);
+  el.innerHTML = order.map(([p, i]) =>
+    `<div class="bar${i === top ? ' top' : ''}${i === truth ? ' true' : ''}"><span>${D.classes[i]}</span><i style="--w:0%"></i><span>${pct(p)}</span></div>`).join('');
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.bar').forEach((b, k) => b.querySelector('i').style.setProperty('--w', (order[k][0] * 100).toFixed(1) + '%'))));
+}
+
+function newDeck() {
+  // two "other", then one image from eight of the classes, shuffled: a deck of 10 that is harder than Mars itself
+  const byClass = D.classes.map((_, k) => shuffle(D.tiles.filter(t => t.truth === k)));
+  const rare = shuffle([1, 2, 3, 4, 5, 6, 7]).slice(0, 7).map(k => byClass[k][0]).filter(Boolean);
+  deck = shuffle([...byClass[0].slice(0, 3), ...rare]).slice(0, 10);
+  round = 0; you = 0; model = 0; marks = [];
+  $('end').hidden = true; show();
+}
+
+function show() {
+  const t = deck[round]; picked = null;
+  $('tile').src = `tiles/${t.id}.jpg`; $('cam').src = `tiles/${t.id}_cam.jpg`;
+  $('frame').classList.remove('gaze'); $('gazeBtn').hidden = true; $('gazeBtn').setAttribute('aria-pressed', 'false');
+  const ns = t.lat < 0 ? 'S' : 'N';
+  $('where').textContent = `${Math.abs(t.lat).toFixed(2)}°${ns}  ${t.lon.toFixed(2)}°E`;
+  $('srcid').innerHTML = `<a href="https://www.uahirise.org/${t.src}" target="_blank" rel="noopener">${t.src}</a>`;
+  $('ask').hidden = false; $('verdict').hidden = true;
+  $('choices').innerHTML = D.classes.map((c, k) => `<button data-k="${k}">${c}<small>${HINTS[c]}</small></button>`).join('');
+  $('choices').querySelectorAll('button').forEach(b => b.onclick = () => answer(+b.dataset.k));
+  $('sRound').textContent = `${round + 1}/${deck.length}`;
+  dots();
+}
+
+function dots() { $('dots').innerHTML = deck.map((_, i) => `<i class="${marks[i] || (i === round ? 'now' : '')}"></i>`).join('') }
+
+function answer(k) {
+  const t = deck[round], m = argmax(t.probs);
+  picked = k; if (k === t.truth) you++; if (m === t.truth) model++;
+  marks[round] = k === t.truth ? 'right' : 'wrong';
+  $('sYou').textContent = you; $('sModel').textContent = model;
+  $('ask').hidden = true; $('verdict').hidden = false;
+  const truth = D.classes[t.truth];
+  $('vTitle').innerHTML = `It's <b class="${k === t.truth ? 'right' : 'wrong'}">${truth}</b>. ` +
+    (k === t.truth ? 'You got it' : `You said ${D.classes[k]}`) + (m === t.truth ? ', and so did the model.' : `; the model said ${D.classes[m]}.`);
+  let note = t.note ? `HiRISE target: "${t.note}". ` : '';
+  if (t.revisit) note += 'This place was photographed again for the training images, in another season: the model has seen it before. ';
+  $('vNote').innerHTML = note + (t.revisit ? '<br><span class="tag">revisited site</span>' : '');
+  bars($('bars'), t.probs, t.truth);
+  $('gazeBtn').hidden = false; dots();
+  $('next').textContent = round + 1 < deck.length ? 'Next image' : 'See the score';
+  $('next').focus();
+}
+
+$('next').onclick = () => {
+  if (++round < deck.length) return show();
+  $('verdict').hidden = true; $('ask').hidden = true; $('end').hidden = false;
+  $('eTitle').textContent = you > model ? `You beat the model, ${you} to ${model}.` : you === model ? `A tie, ${you} each.` : `The model wins, ${model} to ${you}.`;
+  $('eText').textContent = `These ten were chosen to be hard: seven rare classes and three "other". On real HiRISE images most landmarks are "other". ` +
+    `Over the whole official test set the model is right ${(D.officialAcc * 100).toFixed(1)}% of the time; with whole places on Mars held out, its average F1 over the eight classes is ${D.siteMacroF1.toFixed(2)}.`;
+  $('again').focus();
+};
+$('again').onclick = newDeck;
+$('gazeBtn').onclick = () => {
+  const on = $('frame').classList.toggle('gaze');
+  $('gazeBtn').setAttribute('aria-pressed', on); $('gazeBtn').textContent = on ? 'Hide the heat map' : 'Show where the model looked';
+};
+
+// tabs
+for (const [tab, panel] of [['tabPlay', 'play'], ['tabOwn', 'own']]) $(tab).onclick = () => {
+  for (const [t2, p2] of [['tabPlay', 'play'], ['tabOwn', 'own']]) { $(t2).setAttribute('aria-selected', t2 === tab); $(p2).hidden = p2 !== panel }
+  if (panel === 'own') loadModel();
+};
+
+// own image: onnxruntime-web, loaded on demand
+let session = null, loading = null;
+function loadModel() {
+  if (loading) return loading;
+  $('ownStatus').textContent = 'Loading the model…';
+  loading = new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js';
+    s.onload = async () => {
+      try { ort.env.wasm.numThreads = 1; session = await ort.InferenceSession.create('model.onnx', { executionProviders: ['wasm'] });
+            $('ownStatus').textContent = 'Model ready. Choose an image.'; ok() }
+      catch (e) { $('ownStatus').textContent = 'The model could not load in this browser: ' + e.message; fail(e) }
+    };
+    s.onerror = () => { $('ownStatus').textContent = 'Could not reach the model runtime. Check the connection and reload.'; fail() };
+    document.head.appendChild(s);
+  });
+  return loading;
+}
+
+async function classify(img) {
+  const c = $('ownCanvas'), g = c.getContext('2d', { willReadFrequently: true });
+  const side = Math.min(img.naturalWidth, img.naturalHeight);
+  g.filter = 'grayscale(1)';
+  g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 224, 224);
+  g.filter = 'none';
+  const px = g.getImageData(0, 0, 224, 224).data, grey = new Float32Array(224 * 224);
+  for (let i = 0; i < grey.length; i++) grey[i] = (0.299 * px[4 * i] + 0.587 * px[4 * i + 1] + 0.114 * px[4 * i + 2]) / 255;
+  // the eight rotations and flips of the square
+  const batch = new Float32Array(8 * 224 * 224), N = 224;
+  $('views').innerHTML = '';
+  for (let t = 0; t < 8; t++) {
+    const v = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      let sx = x, sy = y;
+      if (t >= 4) sx = N - 1 - sx;                    // mirror
+      for (let r = 0; r < t % 4; r++) [sx, sy] = [sy, N - 1 - sx];  // rotate back by 90 degrees per step
+      v[y * N + x] = grey[sy * N + sx];
+    }
+    batch.set(v, t * N * N);
+    const vc = document.createElement('canvas'); vc.width = vc.height = 56; const vg = vc.getContext('2d'), id = vg.createImageData(56, 56);
+    for (let y = 0; y < 56; y++) for (let x = 0; x < 56; x++) { const q = Math.round(v[(4 * y) * N + 4 * x] * 255), o = 4 * (y * 56 + x); id.data[o] = id.data[o + 1] = id.data[o + 2] = q; id.data[o + 3] = 255 }
+    vg.putImageData(id, 0, 0); $('views').appendChild(vc);
+  }
+  $('ownStatus').textContent = 'Thinking…';
+  await loadModel();
+  const out = await session.run({ image: new ort.Tensor('float32', batch, [8, 1, N, N]) });
+  const p = out.probs.data, mean = D.classes.map((_, k) => { let s = 0; for (let t = 0; t < 8; t++) s += p[t * 8 + k]; return s / 8 });
+  const top = argmax(mean);
+  $('ownStatus').textContent = `The model's call: ${D.classes[top]} (${pct(mean[top])}).`;
+  bars($('ownBars'), mean, -1);
+}
+
+function useFile(f) {
+  if (!f || !f.type.startsWith('image/')) { $('ownStatus').textContent = 'That file is not an image.'; return }
+  const img = new Image(); img.onload = () => classify(img).catch(e => $('ownStatus').textContent = 'Something went wrong: ' + e.message);
+  img.onerror = () => $('ownStatus').textContent = 'This image could not be read.';
+  img.src = URL.createObjectURL(f);
+}
+$('file').onchange = e => useFile(e.target.files[0]);
+$('drop').ondragover = e => { e.preventDefault() };
+$('drop').ondrop = e => { e.preventDefault(); useFile(e.dataTransfer.files[0]) };
+
+fetch('tiles.json').then(r => r.json()).then(d => {
+  D = d;
+  $('facts').textContent = `The images in this app come from the official test set: the model never trained on these images, though for some it trained on other images of the same place (marked "revisited site"). ` +
+    `Model: ConvNeXt-Tiny with ImageNet weights, fine-tuned on HiRISE landmarks; its probabilities are calibrated and averaged over the eight rotations and flips.`;
+  newDeck();
+}).catch(() => { $('hint').textContent = 'The images could not load. Please reload the page.' });
+</script>
+</body>
+</html>

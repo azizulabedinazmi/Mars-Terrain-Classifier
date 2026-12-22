@@ -1,0 +1,189 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[McEwen et~al.(2007)McEwen, Eliason, Bergstrom, Bridges, Hansen,
+  Delamere, Grant, Gulick, et~al.]{mcewen2007}
+Alfred~S. McEwen, Eric~M. Eliason, James~W. Bergstrom, Nathan~T. Bridges,
+  Candice~J. Hansen, W.~Alan Delamere, John~A. Grant, Virginia~C. Gulick,
+  et~al.
+\newblock {Mars Reconnaissance Orbiter's High Resolution Imaging Science
+  Experiment (HiRISE)}.
+\newblock \emph{Journal of Geophysical Research: Planets}, 112\penalty0
+  (E5):\penalty0 2005JE002605, 2007.
+\newblock \doi{10.1029/2005je002605}.
+
+\bibitem[Wagstaff et~al.(2018)Wagstaff, Lu, Stanboli, Grimes, Gowda, and
+  Padams]{wagstaff2018}
+Kiri Wagstaff, You Lu, Alice Stanboli, Kevin Grimes, Thamme Gowda, and Jordan
+  Padams.
+\newblock {Deep Mars: CNN Classification of Mars Imagery for the PDS Imaging
+  Atlas}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  32\penalty0 (1), 2018.
+\newblock \doi{10.1609/aaai.v32i1.11404}.
+
+\bibitem[Wagstaff et~al.(2021)Wagstaff, Lu, Dunkel, Grimes, Zhao, Cai, Cole,
+  Doran, et~al.]{wagstaff2021}
+Kiri Wagstaff, Steven Lu, Emily Dunkel, Kevin Grimes, Brandon Zhao, Jesse Cai,
+  Shoshanna~B. Cole, Gary Doran, et~al.
+\newblock {Mars Image Content Classification: Three Years of NASA Deployment
+  and Recent Advances}.
+\newblock \emph{Proceedings of the AAAI Conference on Artificial Intelligence},
+  35\penalty0 (17):\penalty0 15204--15213, 2021.
+\newblock \doi{10.1609/aaai.v35i17.17784}.
+
+\bibitem[Doran et~al.(2020)Doran, Dunkel, Lu, and Wagstaff]{doran2020}
+Gary Doran, Emily Dunkel, Steven Lu, and Kiri Wagstaff.
+\newblock {Mars orbital image (HiRISE) labeled data set version 3.2}.
+\newblock Zenodo, 2020.
+\newblock Version 3.2.
+
+\bibitem[Krizhevsky et~al.(2017)Krizhevsky, Sutskever, and
+  Hinton]{krizhevsky2017}
+Alex Krizhevsky, Ilya Sutskever, and Geoffrey~E. Hinton.
+\newblock {ImageNet classification with deep convolutional neural networks}.
+\newblock \emph{Communications of the ACM}, 60\penalty0 (6):\penalty0 84--90,
+  2017.
+\newblock \doi{10.1145/3065386}.
+
+\bibitem[Palafox et~al.(2017)Palafox, Hamilton, Scheidt, and
+  Alvarez]{palafox2017}
+Leon~F. Palafox, Christopher~W. Hamilton, Stephen~P. Scheidt, and Alexander~M.
+  Alvarez.
+\newblock {Automated detection of geological landforms on Mars using
+  Convolutional Neural Networks}.
+\newblock \emph{Computers \& Geosciences}, 101:\penalty0 48--56, 2017.
+\newblock \doi{10.1016/j.cageo.2016.12.015}.
+
+\bibitem[Hansen et~al.(2010)Hansen, Thomas, Portyankina, McEwen, Becker, Byrne,
+  Herkenhoff, Kieffer, et~al.]{hansen2010}
+C.J. Hansen, N.~Thomas, G.~Portyankina, A.~McEwen, T.~Becker, S.~Byrne,
+  K.~Herkenhoff, H.~Kieffer, et~al.
+\newblock {HiRISE observations of gas sublimation-driven activity in Mars'
+  southern polar regions: I. Erosion of the surface}.
+\newblock \emph{Icarus}, 205\penalty0 (1):\penalty0 283--295, 2010.
+\newblock \doi{10.1016/j.icarus.2009.07.021}.
+
+\bibitem[Thomas et~al.(2000)Thomas, Malin, Edgett, Carr, Hartmann, Ingersoll,
+  James, Soderblom, et~al.]{thomas2000}
+P.~C. Thomas, M.~C. Malin, K.~S. Edgett, M.~H. Carr, W.~K. Hartmann, A.~P.
+  Ingersoll, P.~B. James, L.~A. Soderblom, et~al.
+\newblock {North--south geological differences between the residual polar caps
+  on Mars}.
+\newblock \emph{Nature}, 404\penalty0 (6774):\penalty0 161--164, 2000.
+\newblock \doi{10.1038/35004528}.
+
+\bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and
+  Stitelman]{kaufman2012}
+Shachar Kaufman, Saharon Rosset, Claudia Perlich, and Ori Stitelman.
+\newblock {Leakage in data mining}.
+\newblock \emph{ACM Transactions on Knowledge Discovery from Data}, 6\penalty0
+  (4):\penalty0 1--21, 2012.
+\newblock \doi{10.1145/2382577.2382579}.
+
+\bibitem[Kapoor and Narayanan(2023)]{kapoor2023}
+Sayash Kapoor and Arvind Narayanan.
+\newblock {Leakage and the reproducibility crisis in machine-learning-based
+  science}.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Roberts et~al.(2017)Roberts, Bahn, Ciuti, Boyce, Elith,
+  Guillera-Arroita, Hauenstein, Lahoz-Monfort, et~al.]{roberts2017}
+David~R. Roberts, Volker Bahn, Simone Ciuti, Mark~S. Boyce, Jane Elith,
+  Gurutzeta Guillera-Arroita, Severin Hauenstein, Jos{\'e}~J. Lahoz-Monfort,
+  et~al.
+\newblock {Cross-validation strategies for data with temporal, spatial,
+  hierarchical, or phylogenetic structure}.
+\newblock \emph{Ecography}, 40\penalty0 (8):\penalty0 913--929, 2017.
+\newblock \doi{10.1111/ecog.02881}.
+
+\bibitem[Ploton et~al.(2020)Ploton, Mortier, R{\'e}jou-M{\'e}chain, Barbier,
+  Picard, Rossi, Dormann, Cornu, et~al.]{ploton2020}
+Pierre Ploton, Fr{\'e}d{\'e}ric Mortier, Maxime R{\'e}jou-M{\'e}chain, Nicolas
+  Barbier, Nicolas Picard, Vivien Rossi, Carsten Dormann, Guillaume Cornu,
+  et~al.
+\newblock {Spatial validation reveals poor predictive performance of
+  large-scale ecological mapping models}.
+\newblock \emph{Nature Communications}, 11\penalty0 (1):\penalty0 4540, 2020.
+\newblock \doi{10.1038/s41467-020-18321-y}.
+
+\bibitem[He et~al.(2016)He, Zhang, Ren, and Sun]{he2016}
+Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun.
+\newblock {Deep Residual Learning for Image Recognition}.
+\newblock In \emph{2016 IEEE Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 770--778, 2016.
+\newblock \doi{10.1109/cvpr.2016.90}.
+
+\bibitem[Wightman et~al.(2021)Wightman, Touvron, and J{\'e}gou]{wightman2021}
+Ross Wightman, Hugo Touvron, and Herv{\'e} J{\'e}gou.
+\newblock {ResNet strikes back: An improved training procedure in timm}.
+\newblock \emph{arXiv preprint arXiv:2110.00476}, 2021.
+
+\bibitem[Liu et~al.(2022)Liu, Mao, Wu, Feichtenhofer, Darrell, and
+  Xie]{liu2022}
+Zhuang Liu, Hanzi Mao, Chao-Yuan Wu, Christoph Feichtenhofer, Trevor Darrell,
+  and Saining Xie.
+\newblock {A ConvNet for the 2020s}.
+\newblock In \emph{2022 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 11966--11976, 2022.
+\newblock \doi{10.1109/cvpr52688.2022.01167}.
+
+\bibitem[Deng et~al.(2009)Deng, Dong, Socher, Li, Li, and Fei-Fei]{deng2009}
+Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li~Fei-Fei.
+\newblock {ImageNet: A large-scale hierarchical image database}.
+\newblock In \emph{2009 IEEE Conference on Computer Vision and Pattern
+  Recognition}, pages 248--255, 2009.
+\newblock \doi{10.1109/cvpr.2009.5206848}.
+
+\bibitem[Loshchilov and Hutter(2017)]{loshchilov2017adamw}
+Ilya Loshchilov and Frank Hutter.
+\newblock {Decoupled Weight Decay Regularization}.
+\newblock \emph{arXiv preprint arXiv:1711.05101}, 2017.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, et~al.]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, et~al.
+\newblock {PyTorch: An Imperative Style, High-Performance Deep Learning
+  Library}.
+\newblock \emph{arXiv preprint arXiv:1912.01703}, 2019.
+
+\bibitem[Cui et~al.(2019)Cui, Jia, Lin, Song, and Belongie]{cui2019}
+Yin Cui, Menglin Jia, Tsung-Yi Lin, Yang Song, and Serge Belongie.
+\newblock {Class-Balanced Loss Based on Effective Number of Samples}.
+\newblock In \emph{2019 IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 9260--9269, 2019.
+\newblock \doi{10.1109/cvpr.2019.00949}.
+
+\bibitem[Guo et~al.(2017)Guo, Pleiss, Sun, and Weinberger]{guo2017}
+Chuan Guo, Geoff Pleiss, Yu~Sun, and Kilian~Q. Weinberger.
+\newblock {On Calibration of Modern Neural Networks}.
+\newblock \emph{arXiv preprint arXiv:1706.04599}, 2017.
+
+\bibitem[Geifman and El-Yaniv(2017)]{geifman2017}
+Yonatan Geifman and Ran El-Yaniv.
+\newblock {Selective Classification for Deep Neural Networks}.
+\newblock \emph{arXiv preprint arXiv:1705.08500}, 2017.
+
+\bibitem[Selvaraju et~al.(2017)Selvaraju, Cogswell, Das, Vedantam, Parikh, and
+  Batra]{selvaraju2017}
+Ramprasaath~R. Selvaraju, Michael Cogswell, Abhishek Das, Ramakrishna Vedantam,
+  Devi Parikh, and Dhruv Batra.
+\newblock {Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based
+  Localization}.
+\newblock In \emph{2017 IEEE International Conference on Computer Vision
+  (ICCV)}, pages 618--626, 2017.
+\newblock \doi{10.1109/iccv.2017.74}.
+
+\bibitem[{NASA Planetary Data System Geosciences Node}(2026)]{ode}
+{NASA Planetary Data System Geosciences Node}.
+\newblock {Mars Orbital Data Explorer}.
+\newblock \url{https://ode.rsl.wustl.edu/mars/}, 2026.
+\newblock REST interface, accessed 21 December 2026.
+
+\end{thebibliography}

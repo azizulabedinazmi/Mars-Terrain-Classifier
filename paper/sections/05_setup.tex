@@ -1,0 +1,26 @@
+\section{Experimental setup}\label{sec:setup}
+
+\paragraph{Two evaluations.}
+\emph{Official test}: train on the \nTrain{} training originals, fit the temperature on the \nVal{} validation originals, score the \nTest{} test originals once.
+This makes our numbers comparable with HiRISENet.
+\emph{Leave-site-out}: five folds over all \nOriginals{} originals, stratified by class and grouped by site with \texttt{StratifiedGroupKFold}, so no site is in training
+and scoring at once. Inside each fold a tenth of the training sites, again grouped and stratified, is held back for the temperature. The out-of-fold predictions of the
+five folds are pooled and scored once. Every class then has many scored sites: bright dune, the rarest in sites, has \SitesBrightDune.
+
+\paragraph{Scores and uncertainty.}
+The main score is macro-F1 over the eight classes; accuracy is reported only to compare with published numbers, since ``other'' dominates it. We also report per-class
+recall, expected calibration error with 15 bins, and accuracy on the 80\% most confident images. Landmarks from one image are not independent, so intervals come from
+2,000 bootstrap samples of whole source images (official test) or whole sites (leave-site-out). Differences between two models use the same samples for both. Macro-F1
+averages over the classes present in the scored sample.
+
+\paragraph{Hypotheses.}
+We fixed six hypotheses and their pass rules in the repository's research plan before training (\cref{tab:verdicts}). H1 compares the main model (seed~0)
+with HiRISENet's 92.8\% and passes if the lower end of its accuracy interval is above it. H2 to H4 use leave-site-out macro-F1 and need both a minimum gain and a paired
+interval above zero: fine-tuning over the linear probe ($\geq0.05$), TTA ($\geq0.01$), class weights ($\geq0.02$). H5 asks whether the official test flatters the two
+classes measured on revisited sites, bright dune and swiss cheese, by at least 0.10 in mean recall compared with leave-site-out. It has no interval, because each class has one
+test source image, and its models train on different amounts of data (\nTrain{} originals against about 7,800 per fold). H6 asks whether accuracy on the 80\% most confident
+official test images reaches the 96.7\% that \citet{wagstaff2021} report for the deployed, calibrated HiRISENet at a 20\% abstention rate.
+
+\paragraph{Compute.}
+One notebook does everything, on Kaggle with two NVIDIA T4 GPUs: data checks, the 20 network runs, scoring, figures, this paper's numbers and the app's files.
+\draftnote{fill run time from the Kaggle log.}

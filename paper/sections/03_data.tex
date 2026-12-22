@@ -1,0 +1,66 @@
+\section{Data}\label{sec:data}
+
+\paragraph{Landmarks.}
+We use version~3.2 of the HiRISE labeled data set~\citep{doran2020} (CC~BY~4.0). It holds \nImages{} images: \nOriginals{} original landmarks cut from \nSources{} HiRISE
+browse images and resized to $227\times227$ pixels, plus six copies of \nOrigAugmented{} of them (three rotations, two flips, one brightness change). A copy's file name
+is the original's name with a suffix, so every copy can be traced to its landmark. We use the originals only and draw the same transformations at random during training.
+\Cref{fig:classes} shows examples and \cref{tab:data} lists the classes. Most landmarks are ``other''. The split file has \nSplitRows{} rows because \nDupRows{} training rows are listed twice: the authors
+up-sampled their second labelling campaign by two.
+
+\begin{table}[t]
+  \centering
+  \caption{Original landmarks per class, the HiRISE source images and sites they come from, and the official test set. A site is a group of
+  source images whose footprints overlap. ``Seen'' counts test landmarks whose site is also in the training set.}
+  \label{tab:data}
+  \small
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrr|rrr@{}}
+    \toprule
+    & \multicolumn{3}{c|}{All} & \multicolumn{3}{c}{Official test} \\
+    Class & images & sources & sites & images & sources & seen \\
+    \midrule
+    other         & \AllOther & \SrcOther & \SitesOther & \TestOther & \TestSrcOther & \TestRevisitOther \\
+    \pprowtint crater        & \AllCrater & \SrcCrater & \SitesCrater & \TestCrater & \TestSrcCrater & \TestRevisitCrater \\
+    dark dune     & \AllDarkDune & \SrcDarkDune & \SitesDarkDune & \TestDarkDune & \TestSrcDarkDune & \TestRevisitDarkDune \\
+    \pprowtint slope streak  & \AllSlopeStreak & \SrcSlopeStreak & \SitesSlopeStreak & \TestSlopeStreak & \TestSrcSlopeStreak & \TestRevisitSlopeStreak \\
+    bright dune   & \AllBrightDune & \SrcBrightDune & \SitesBrightDune & \TestBrightDune & \TestSrcBrightDune & \TestRevisitBrightDune \\
+    \pprowtint impact ejecta & \AllImpactEjecta & \SrcImpactEjecta & \SitesImpactEjecta & \TestImpactEjecta & \TestSrcImpactEjecta & \TestRevisitImpactEjecta \\
+    swiss cheese  & \AllSwissCheese & \SrcSwissCheese & \SitesSwissCheese & \TestSwissCheese & \TestSrcSwissCheese & \TestRevisitSwissCheese \\
+    \pprowtint spider        & \AllSpider & \SrcSpider & \SitesSpider & \TestSpider & \TestSrcSpider & \TestRevisitSpider \\
+    \midrule
+    total & \nOriginals & \nSources & \nSites & \nTest & \nTestSources & \nTestRevisit \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figures/fig_classes.pdf}
+  \caption{Two original landmarks of each class, drawn at random.}
+  \label{fig:classes}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_map.pdf}
+  \caption{Centres of the \nSources{} HiRISE source images by subset. Orange rings mark images whose footprint overlaps an image in another subset.}
+  \label{fig:map}
+\end{figure*}
+
+\paragraph{The official split.}
+It has \nTrain{} training, \nVal{} validation and \nTest{} test originals, and the test set contains no copies. We checked that no landmark and no source image
+appears in two subsets: there are \nLmCrossSplit{} and \nSrcCrossSplit{} such cases. The copies do not leak. Answering ``other'' for every test image is right
+on \nMajTest{} of \nTest{} (\majorityTestAcc{}); \citet{wagstaff2021} report 81.1\% for this baseline, and we could not trace the difference.
+
+\paragraph{Footprints and sites.}
+The file names give the HiRISE observation of every landmark. We took the footprint polygon of each of the \nSources{} observations from NASA's Planetary
+Data System Orbital Data Explorer~\citep{ode} and intersected every pair within 60\,km, after a gnomonic projection about the pair's midpoint. \nOverlapPairs{}
+pairs overlap. \nCrossPairs{} of them join images in different subsets, and in \nCrossHigh{} of those the smaller footprint is at least 90\% covered by the
+other: the same ground, photographed on another orbit. All of them are near the poles, where HiRISE monitors seasonal frost (\cref{fig:map}). Joining
+overlapping images gives \nSites{} sites.
+
+\paragraph{What the official test set can measure.}
+\Cref{tab:data} shows the consequence. Three classes come from one test source image each: bright dune (\TestBrightDune{} landmarks), swiss cheese (\TestSwissCheese)
+and spider (\TestSpider). The bright dune and swiss cheese images both lie on sites that the training set also covers; all \TestBrightDune{} bright dunes come
+from two images of a north polar dune field, both of which overlap a training image almost completely. Their test recall is a measurement on one place, and
+partly on a place the model has seen. In total \nTestRevisit{} test landmarks and \nValRevisit{} validation landmarks sit on sites present in training.

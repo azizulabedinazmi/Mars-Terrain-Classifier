@@ -1,0 +1,18 @@
+\section{Conclusion}\label{sec:conclusion}
+
+A modern pretrained network classifies HiRISE landmarks well: leave-site-out macro-F1 \SiteFoneMain, and \SelEighty{} accuracy on the 80\% of images it is surest of.
+It probably improves on the 2018 AlexNet, but the official test set, with \nTestSources{} source images, is too small to show it. The larger problem is per class: three
+classes are measured on one image each, and that single image decided whether a class looked perfect or nearly hopeless.
+
+For anyone using this dataset we suggest three habits. Report macro-F1 and per-class recall, not accuracy alone. Put intervals on them that resample source images. And hold
+out whole sites, using the footprints we release with the code, when the question is how a model will do on places it has never seen.
+
+\section*{AI-use disclosure}
+Claude (Opus 5.5, Anthropic), accessed through Claude Code, was used to write and debug code, run experiments under the author's
+supervision, check references against their DOI records, generate figures, and draft and edit parts of the manuscript. The author directed
+the work and takes full responsibility for the content.
+
+\section*{Code and data availability}
+The notebook, footprints, figures and paper sources are at \url{https://github.com/azizulabedinazmi/Mars-Terrain-Classifier} (MIT). The notebook runs on Kaggle at
+\url{https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier}, and the trained runs are the Kaggle dataset \texttt{azizulabedinazmi/mars-terrain-classifier-runs}.
+The landmark images are the HiRISE labeled data set v3.2~\citep{doran2020}, CC~BY~4.0. Footprints come from the PDS Orbital Data Explorer~\citep{ode}.

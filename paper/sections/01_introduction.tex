@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+
+HiRISE, the camera on NASA's Mars Reconnaissance Orbiter, has imaged Mars at about 30\,cm per pixel since 2006~\citep{mcewen2007}. Its archive is far too large to browse by eye,
+so a team at JPL trained a classifier, HiRISENet, that labels landmarks in new images as craters, dunes, slope streaks, impact ejecta, spiders, swiss cheese or ``other'',
+and deployed it to make the Planetary Data System searchable by content~\citep{wagstaff2018,wagstaff2021}. The labelled data are public~\citep{doran2020}, and the dataset
+has become a common first exercise in transfer learning on planetary images.
+
+HiRISENet's reported score is 92.8\% test accuracy~\citep{wagstaff2021}. Two properties of the data make that number hard to read. Answering ``other'' every time is already
+right on \majorityTestAcc{} of the test images, so accuracy says little about the seven classes of interest. And HiRISE photographs the same places again and again, above all
+near the poles, where it follows seasonal frost. A test set split by source image can still contain a place the training set has seen.
+
+We asked how much a modern pretrained network improves on HiRISENet, and what the official test set can and cannot tell us. We fixed six hypotheses before training,
+scored every model twice, on the official test and with whole sites of Mars held out, and counted uncertainty over source images rather than landmarks. Our contributions:
+
+\begin{enumerate}
+  \item \textbf{An audit of the split, with footprints.} The official split is clean by landmark and by source image. Using the PDS footprints of all \nSources{}
+  source images, we find \nCrossPairs{} pairs of images in different subsets that cover the same ground, and show that three of the eight classes rest on one test source
+  image each, two of them on revisited sites (\cref{sec:data}).
+  \item \textbf{A fair comparison.} A fine-tuned ConvNeXt-Tiny reaches \OffAccMain{} official accuracy, but with \nTestSources{} test source images the interval
+  (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's 92.8\%. With sites held out its macro-F1 is \SiteFoneMain, \DProbe{} above a linear probe on frozen features
+  (\cref{sec:results}).
+  \item \textbf{One image per class decides the class.} On the official test, bright dune and swiss cheese read \RecOffBrightDune{} and \RecOffSwissCheese{} and spider \RecOffSpider; held-out sites give
+  \RecSiteBrightDune, \RecSiteSwissCheese{} and \RecSiteSpider. Of six hypotheses, \nPassed{} passed; the failures are reported as they came out.
+  \item \textbf{Everything open.} One Kaggle notebook reproduces every number, figure and table, and a browser app lets readers classify HiRISE images against the
+  model and see its Grad-CAM maps.
+\end{enumerate}

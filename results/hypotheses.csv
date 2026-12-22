@@ -1,0 +1,7 @@
+id,hypothesis,result,passed
+H1,Main model beats HiRISENet (92.8%) on the official test,"accuracy 0.944 [0.890, 0.974]",False
+H2,Fine-tuning beats a linear probe by >= 0.05 macro-F1,"+0.118 [+0.079, +0.185]",True
+H3,Rotation averaging adds >= 0.01 macro-F1,"+0.013 [-0.000, +0.034]",False
+H4,Class weights add >= 0.02 macro-F1,"+0.004 [-0.014, +0.037]",False
+H5,Revisited sites flatter bright dune and swiss cheese by >= 0.10 recall,1.000 official vs 0.933 site-out (+0.067),False
+H6,Accuracy on the 80% most confident >= 96.7%,"0.987 [0.970, 0.994]",True

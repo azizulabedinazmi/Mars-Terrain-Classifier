@@ -1,0 +1,53 @@
+\section{Analysis}\label{sec:analysis}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.74\textwidth]{figures/fig_confusion.pdf}
+  \caption{Confusion matrices of the main model, counts in the cells, colour by row share. Left: official test. Right: pooled out-of-fold predictions with whole sites held out.}
+  \label{fig:confusion}
+\end{figure*}
+
+\paragraph{Where the errors are.}
+The main model makes \nTestWrong{} errors on the official test, and \nWrongOther{} of them involve ``other'', as the true class or as the prediction (\cref{fig:confusion}).
+The rare classes are rarely confused with each other; they are confused with the catch-all class. With sites held out, the largest off-diagonal cells are the same:
+craters and slope streaks called ``other'', ``other'' called crater, and spiders called ``other''.
+
+\paragraph{The most confident mistakes are label boundaries.}
+\Cref{fig:errors} shows the eight test errors the model is surest of. Three are small fresh craters with dark rays that the labels call crater and the model calls impact ejecta;
+the class definitions allow both. The other five are labelled ``other'' and called crater by the model, and four of them clearly show a crater. By the dataset's rule a crater must span at least a fifth of the image and show half
+its rim, so some of these labels may be right by rule and still look like craters to a network. These are disagreements about where a class ends, not obvious failures.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_errors.pdf}
+  \caption{The eight official test errors with the highest confidence: three fresh craters with rays called impact ejecta, and five ``other'' crops called crater.}
+  \label{fig:errors}
+\end{figure*}
+
+\paragraph{Spiders.}
+Spider is the class with the least independent evidence: \AllSpider{} landmarks from \SitesSpider{} sites, and 57 of the 91 training spiders from a single image. The test spiders
+come from one other image, near 87\textdegree\,S, where the model sees a texture it mostly calls ``other''. Under leave-site-out the recall interval is still wide
+(\RecSiteSpiderLo{} to \RecSiteSpiderHi). More spider sites, not a better network, is what this class needs.
+
+\paragraph{What the network looks at.}
+Grad-CAM maps (\cref{fig:gradcam}) fall on the object for craters, impact ejecta and slope streaks, and on the texture for dunes, spiders and swiss cheese. For ``other'' the map is
+diffuse, as expected for a class defined by absence. The maps are coarse ($7\times7$) and show where evidence was found, not why.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_gradcam.pdf}
+  \caption{One correctly classified test image per class (top) and its Grad-CAM map (bottom), for the most confident correct prediction of each class.}
+  \label{fig:gradcam}
+\end{figure*}
+
+\paragraph{Calibration and abstention.}
+\Cref{fig:calibration} shows reliability before and after the temperature, and accuracy as the model labels fewer images. Accuracy on the kept images rises quickly as the least
+confident ones are dropped, on both evaluations.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig_calibration.pdf}
+  \caption{Left: reliability of the main model on the official test, before and after one temperature. Right: accuracy on the images the model keeps, against the share kept.
+  The star is the deployed HiRISENet's published figure.}
+  \label{fig:calibration}
+\end{figure*}

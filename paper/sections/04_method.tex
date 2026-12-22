@@ -1,0 +1,32 @@
+\section{Models}\label{sec:method}
+
+All networks start from ImageNet weights in timm and see $224\times224$ inputs, resized once from $227\times227$. The grey image is repeated over the three
+input channels and normalised with the ImageNet statistics. Every training batch gets one of the eight rotations and flips of the square, and every image a
+brightness factor drawn uniformly from 0.8 to 1.25: the transformations the dataset authors used for their copies, drawn fresh each epoch. Training uses AdamW
+(weight decay 0.05), one epoch of linear warm-up followed by a cosine decay, label smoothing of 0.05, batch size 64, mixed precision and 15 epochs, for every
+run. We chose the epoch count on the official validation originals with the main model before scoring anything else; validation macro-F1 stopped rising after epoch~10.
+
+\begin{enumerate}
+  \item \textbf{Majority.} Always ``other''.
+  \item \textbf{Linear probe.} Frozen ConvNeXt-Tiny features (768 numbers per image), standardised, then logistic regression with balanced class weights.
+  It asks how far ImageNet features go without any training of the network.
+  \item \textbf{ResNet-18}, fine-tuned, peak learning rate $10^{-3}$, class-weighted loss.
+  \item \textbf{ConvNeXt-Tiny, plain loss}, fine-tuned, peak learning rate $2\times10^{-4}$.
+  \item \textbf{ConvNeXt-Tiny, class weights}: as model~4, with each class weighted by $1/\sqrt{n_k}$ ($n_k$ training images of class $k$), rescaled to mean~1.
+  This is the main model; on the official split it is trained with three seeds.
+\end{enumerate}
+
+\paragraph{Rotation averaging.}
+An orbital image has no ``up'': a crater is a crater at any rotation. At test time we average the softmax over the eight rotations and flips (TTA). Without TTA we use
+the upright view.
+
+\paragraph{Calibration and abstention.}
+One temperature, fitted by log-loss on held-back images (\cref{sec:setup}), divides the logits before the softmax. To abstain, the model keeps the images whose
+largest probability is highest and leaves the rest unlabelled, as the deployed HiRISENet does.
+
+\paragraph{Grad-CAM.}
+For the figures and the app we compute Grad-CAM on the last ConvNeXt stage ($7\times7$), upsampled to the image.
+
+\paragraph{The app.}
+The main model, with the temperature and the normalisation built in, is exported to ONNX with the weights of its matrix products stored as 8-bit integers
+(\OnnxMB\,MB). It runs in the browser on a phone. On the official test set it agrees with the full model on \OnnxAgree{} of images.

@@ -1,0 +1,25 @@
+\section{Limitations}\label{sec:limitations}
+
+\paragraph{Sites are defined by overlap only.}
+Two images that do not overlap but show the same kind of terrain a few kilometres apart are different sites here. Spatial autocorrelation does not stop at a footprint edge,
+so leave-site-out may still be optimistic, most for polar classes whose sites cluster near the poles.
+
+\paragraph{Few independent examples of three classes.}
+Bright dune has \SitesBrightDune{} sites and spider \SitesSpider. No split of this dataset can measure them precisely; our intervals for them are wide, and the bootstrap over
+so few sites is itself rough.
+
+\paragraph{One recipe, one run per fold.}
+We did not tune learning rates, image size or epochs per model, and the leave-site-out runs use one seed. ResNet-18 might do better with its own schedule. The seed spread on
+the official split (\cref{tab:results}) is small next to the intervals over source images.
+
+\paragraph{Comparisons with HiRISENet are with published numbers.}
+We did not retrain HiRISENet. Its 92.8\% and 96.7\% come from a different implementation and, for the abstention figure, a different calibration method. Our majority baseline
+on the same test files is \majorityTestAcc{}, not the 81.1\% reported, and we could not trace the difference.
+
+\paragraph{Labels.}
+The most confident errors suggest the class boundaries, crater against impact ejecta and crater against ``other'', are not always applied the same way. We did not relabel
+anything, so all scores are against the published labels.
+
+\paragraph{The app's model.}
+The browser model stores the weights of its matrix products in 8 bits. On single upright images it agreed with the full model on \OnnxAgree{} of
+official test images, but it was not scored separately.

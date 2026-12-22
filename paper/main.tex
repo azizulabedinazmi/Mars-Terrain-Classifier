@@ -1,0 +1,85 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage{arxiv}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{doi}
+\usepackage{xcolor}
+\usepackage{cleveref}
+\usepackage{preprint}
+
+% Every result comes from the project's code: an export script writes
+% generated/numbers.tex (one \newcommand per number, letters-only names).
+% Never type a result by hand. \res{Name} prints a red [Name] if a macro is missing.
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\newcommand{\res}[1]{\ifcsname #1\endcsname\csname #1\endcsname\else\textbf{\textcolor{red}{[#1]}}\fi}
+
+% Notes to the author: kept in the source, hidden in the PDF. \showdraftnotestrue shows them.
+\newif\ifshowdraftnotes
+\showdraftnotesfalse
+\newcommand{\draftnote}[1]{\ifshowdraftnotes\textcolor{ppsun}{[Draft note: #1]}\else\ignorespaces\fi}
+
+\title{One Image Decides the Class: What the HiRISE Mars Landmark Test Set Can Measure}
+
+\author{\href{https://orcid.org/0009-0003-5269-6900}{\includegraphics[scale=0.06]{orcid.pdf}\hspace{1mm}Azizul Abedin Azmi}
+}
+
+\date{December 2026}
+
+\renewcommand{\headeright}{Preprint}
+\renewcommand{\undertitle}{Preprint}
+\renewcommand{\shorttitle}{One image decides the class}
+\renewcommand{\ppsubtitle}{Transfer learning, revisited sites and per-class uncertainty on HiRISE images of Mars}
+\renewcommand{\ppcategory}{cs.CV}
+\renewcommand{\pplinks}{%
+  \pplink{\faGithub}{https://github.com/azizulabedinazmi/Mars-Terrain-Classifier}{Mars-Terrain-Classifier}%
+  \qquad\pplink{\faKaggle}{https://www.kaggle.com/code/azizulabedinazmi/mars-terrain-classifier}{Kaggle notebook}}
+\renewcommand{\ppkeywords}{Mars; HiRISE; transfer learning; spatial cross-validation; evaluation; calibration}
+
+\hypersetup{
+  pdftitle={One Image Decides the Class: What the HiRISE Mars Landmark Test Set Can Measure},
+  pdfauthor={Azizul Abedin Azmi},
+  pdfkeywords={Mars, HiRISE, transfer learning, spatial cross-validation, evaluation, calibration},
+}
+
+\begin{document}
+\ppfront{
+\maketitle
+\begin{abstract}
+JPL's HiRISE landmark dataset asks which of eight terrain classes a crop of a Mars orbital image shows, and its published classifier, HiRISENet, reached 92.8\% test accuracy.
+We ask how much a modern pretrained network improves on it, and what the official test set can measure. Using NASA footprints of all \nSources{} source images, we find that
+the split is clean by image but that \nCrossPairs{} pairs of images in different subsets cover the same ground, and that three classes rest on one test source image each.
+With six hypotheses fixed before training, we score a linear probe, ResNet-18 and ConvNeXt-Tiny on the official test and with whole sites held out, with intervals that resample
+source images or sites. ConvNeXt-Tiny reaches \OffAccMain{} official accuracy, but the interval (\OffAccMainLo{} to \OffAccMainHi) includes HiRISENet's score. With sites
+held out its macro-F1 is \SiteFoneMain, \DProbe{} above the linear probe, and it is right on \SelEighty{} of the 80\% of images it is surest of. Rotation averaging and class
+weights gave small gains that did not clear their bars. The single-image classes read \RecOffBrightDune, \RecOffSwissCheese{} and \RecOffSpider{} on the official test, and \RecSiteBrightDune,
+\RecSiteSwissCheese{} and \RecSiteSpider{} with sites held out: one image can make a class look perfect or hopeless. Of six hypotheses, \nPassed{} passed. We
+release the footprints, one notebook that reproduces every number, and a browser app.
+\end{abstract}
+}
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_data}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_analysis}
+\input{sections/08_limitations}
+\input{sections/09_conclusion}
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\end{document}
